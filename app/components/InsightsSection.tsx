@@ -3,16 +3,32 @@ import { prisma } from '@/lib/prisma'
 import InsightsCarousel from './InsightsCarousel'
 
 export default async function InsightsSection() {
-  const posts = await prisma.post.findMany({
-    where: { status: 'PUBLISHED' },
-    include: {
-      author: true,
-      category: true,
-      featuredImage: true,
-    },
-    orderBy: { publishedAt: 'desc' },
-    take: 6,
-  })
+  let posts
+  try {
+    posts = await prisma.post.findMany({
+      where: { status: 'PUBLISHED' },
+      include: {
+        author: true,
+        category: true,
+        featuredImage: true,
+      },
+      orderBy: { publishedAt: 'desc' },
+      take: 6,
+    })
+  } catch (error) {
+    // The homepage is prerendered during `next build`. If the database is
+    // unreachable then (e.g. Neon's compute quota is exhausted), the whole
+    // deployment used to fail. During the build, render the homepage without
+    // this section instead; the next ISR refresh adds it back.
+    // At runtime the error is re-thrown on purpose: a failed ISR refresh makes
+    // Next.js keep serving the last good homepage (with its article links)
+    // rather than replacing it with one that has no Insights section.
+    if (process.env.NEXT_PHASE === 'phase-production-build') {
+      console.error('InsightsSection: database unavailable during build; section omitted.', error)
+      return null
+    }
+    throw error
+  }
 
   if (posts.length === 0) return null
 
