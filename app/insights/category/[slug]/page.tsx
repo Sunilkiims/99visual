@@ -18,6 +18,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { prisma } from '@/lib/prisma'
+import { cachedInsightsQuery } from '@/lib/insights-cache'
 import Header from '@/app/components/header'
 import Footer from '@/app/components/footer'
 import Reveal from '@/app/components/insights/Reveal'
@@ -39,12 +40,33 @@ function parsePage(value: string | undefined): number {
   return Number.isFinite(n) && n >= 1 ? n : 1
 }
 
-async function getTopic(slug: string) {
-  return prisma.category.findUnique({
+// Cached for an hour (see lib/insights-cache.ts) so topic pages don't wake
+// the database on every visit.
+const getTopic = cachedInsightsQuery('topic', (slug: string) =>
+  prisma.category.findUnique({
     where: { slug },
     include: { _count: { select: { posts: { where: { status: 'PUBLISHED' } } } } },
   })
-}
+)
+
+const getTopicPosts = cachedInsightsQuery('topic-posts', (topicId: string, page: number) => {
+  const where = { status: 'PUBLISHED' as const, categoryId: topicId }
+  return Promise.all([
+    prisma.post.findMany({
+      where,
+      include: { author: true, category: true, featuredImage: true },
+      orderBy: { publishedAt: 'desc' },
+      take: PER_PAGE,
+      skip: (page - 1) * PER_PAGE,
+    }),
+    prisma.post.count({ where }),
+    prisma.category.findMany({
+      where: { id: { not: topicId }, posts: { some: { status: 'PUBLISHED' } } },
+      orderBy: { name: 'asc' },
+      include: { _count: { select: { posts: { where: { status: 'PUBLISHED' } } } } },
+    }),
+  ])
+})
 
 function topicCopy(topic: { name: string; description: string | null }) {
   const title = `${topic.name} Insights & Articles`
@@ -92,22 +114,7 @@ export default async function TopicPage({ params, searchParams }: Props) {
   // A topic with no published articles is a 404, not an empty page.
   if (!topic || topic._count.posts === 0) notFound()
 
-  const where = { status: 'PUBLISHED' as const, categoryId: topic.id }
-  const [posts, total, otherTopics] = await Promise.all([
-    prisma.post.findMany({
-      where,
-      include: { author: true, category: true, featuredImage: true },
-      orderBy: { publishedAt: 'desc' },
-      take: PER_PAGE,
-      skip: (page - 1) * PER_PAGE,
-    }),
-    prisma.post.count({ where }),
-    prisma.category.findMany({
-      where: { id: { not: topic.id }, posts: { some: { status: 'PUBLISHED' } } },
-      orderBy: { name: 'asc' },
-      include: { _count: { select: { posts: { where: { status: 'PUBLISHED' } } } } },
-    }),
-  ])
+  const [posts, total, otherTopics] = await getTopicPosts(topic.id, page)
 
   const totalPages = Math.max(1, Math.ceil(total / PER_PAGE))
   if (page > totalPages) notFound()

@@ -47,7 +47,13 @@ import InsightsSection from './components/InsightsSection';
 // React/TypeScript version combination.
 const InsightsSectionAsync = InsightsSection as unknown as () => ReactElement;
 
-export const revalidate = 60
+// Was 60 s. The homepage's Insights section queries the database, so a
+// 60-second refresh woke the Neon database at least once a minute whenever
+// crawlers were active, preventing it from ever auto-suspending and exhausting
+// its monthly compute quota (Nov 2026). Editor saves refresh this page
+// immediately (lib/revalidate-insights.ts), so a longer interval only affects
+// how long an unchanged page is reused.
+export const revalidate = 3600
 
 import {
   BASE,

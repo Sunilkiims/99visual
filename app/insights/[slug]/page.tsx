@@ -16,6 +16,24 @@ import { sanitizeArticleHtml } from '@/lib/sanitize-html'
 import { BASE, buildGraph, orgSchema, websiteSchema, breadcrumbFromItems, jsonLdString, authorSchema } from '@/lib/schema'
 import { insightUrl, metaDescription, parseRobots, stripBrandSuffix } from '@/lib/seo'
 import { topicPath } from '@/lib/insights'
+import ViewTracker from '@/app/components/insights/ViewTracker'
+
+// ── Caching ──────────────────────────────────────────────────────────────────
+// Articles are rendered on first request and then served from cache for an
+// hour (ISR). Previously every view ran several queries plus a view-count
+// UPDATE, which kept the Neon database awake around the clock and exhausted
+// its monthly compute quota (see lib/insights-cache.ts). Editor saves still
+// refresh the cached page immediately via lib/revalidate-insights.ts. If the
+// database is unavailable when a cached page is due for refresh, Next.js keeps
+// serving the last good version instead of an error.
+// Must be a literal for Next.js; keep in step with INSIGHTS_REVALIDATE_SECONDS.
+export const revalidate = 3600
+
+// No articles are prerendered at build time (so builds don't need the
+// database); each one is generated on its first request and then cached.
+export async function generateStaticParams() {
+  return []
+}
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -201,12 +219,9 @@ export default async function InsightPostPage({ params }: Props) {
 
   if (!post) notFound()
 
-  // View counter. Deliberately raw SQL: `updatedAt` is a Prisma @updatedAt
-  // field, so `prisma.post.update()` re-stamped it on EVERY page view. That
-  // made BlogPosting.dateModified, og:article:modified_time and the sitemap
-  // <lastmod> all report "last viewed" instead of "last edited". A raw UPDATE
-  // bypasses @updatedAt, so updatedAt now changes only when an editor saves.
-  await prisma.$executeRaw`UPDATE "posts" SET "viewCount" = "viewCount" + 1 WHERE "id" = ${post.id}`
+  // View counting moved out of rendering: the page is now cached, so the
+  // count is recorded by <ViewTracker /> (client) → POST /api/insights/view,
+  // which skips crawlers. See that route for details.
 
   // Related articles: same-topic posts first, then the newest other posts to
   // fill the remaining slots. Topic-only matching left most articles with no
@@ -318,6 +333,7 @@ export default async function InsightPostPage({ params }: Props) {
 
   return (
     <>
+      <ViewTracker slug={post.slug} />
       <Header />
       <script
         type="application/ld+json"

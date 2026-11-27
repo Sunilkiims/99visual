@@ -12,6 +12,7 @@ import InsightCard from '@/app/components/insights/InsightCard'
 import TrendingInsights, { MIN_TRENDING_POSTS } from '@/app/components/insights/TrendingInsights'
 import { formatInsightDate, topicPath } from '@/lib/insights'
 import { BASE, buildGraph, orgSchema, websiteSchema, jsonLdString } from '@/lib/schema'
+import { cachedInsightsQuery } from '@/lib/insights-cache'
 import {
   Search,
   Clock,
@@ -45,6 +46,16 @@ const SERVICE_LINKS = [
   { href: '/services/automation-testing', label: 'QA & Automation Testing', Icon: ShieldCheck, glow: '#6366f1' },
 ]
 
+// Cached (see lib/insights-cache.ts) so the listing page doesn't wake the
+// database on every visit.
+const getFeaturedForOg = cachedInsightsQuery('featured-og', () =>
+  prisma.post.findFirst({
+    where: { status: 'PUBLISHED', featured: true },
+    include: { featuredImage: true },
+    orderBy: { publishedAt: 'desc' },
+  })
+)
+
 // ── Indexing rules for /insights views ────────────────────────────────────
 //   - /insights and /insights?page=N → indexable, self-referencing canonical,
 //     each page with a distinct title ("… – Page 2"), per Google's pagination
@@ -71,11 +82,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   // Featured post's image gives the listing page a real social-share image.
   let ogImage: string | undefined
   try {
-    const featured = await prisma.post.findFirst({
-      where: { status: 'PUBLISHED', featured: true },
-      include: { featuredImage: true },
-      orderBy: { publishedAt: 'desc' },
-    })
+    const featured = await getFeaturedForOg()
     ogImage = featured?.featuredImage?.url
   } catch {
     ogImage = undefined
@@ -112,7 +119,10 @@ function parsePage(value: string | undefined): number {
   return Number.isFinite(n) && n >= 1 ? n : 1
 }
 
-async function getPosts(params: Awaited<Props['searchParams']>) {
+// Cached for an hour (see lib/insights-cache.ts); the filter/page params are
+// part of the cache key. Dates come back as strings, which is fine here:
+// they are only rendered through formatInsightDate().
+const getPosts = cachedInsightsQuery('listing', async (params: Awaited<Props['searchParams']>) => {
   const page = parsePage(params.page)
   const perPage = 9
   const search = params.search || ''
@@ -167,7 +177,7 @@ async function getPosts(params: Awaited<Props['searchParams']>) {
   ])
 
   return { posts, total, categories, featuredPost, trending, page, perPage }
-}
+})
 
 // Builds a compact pagination window (e.g. 1 … 4 5 [6] 7 8 … 20) so the
 // pager never overflows on small screens even with many pages.
