@@ -1,13 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { requireRole } from '@/lib/admin-access'
-import { v2 as cloudinary } from 'cloudinary'
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-})
 
 export async function DELETE(
   request: NextRequest,
@@ -18,10 +11,11 @@ export async function DELETE(
 
   const { id } = await params
 
-  const media = await prisma.media.findUnique({ where: { id } })
+  const media = await prisma.media.findUnique({ where: { id }, select: { id: true } })
   if (!media) return NextResponse.json({ error: 'Not found' }, { status: 404 })
 
-  await cloudinary.uploader.destroy(media.publicId)
+  // Removes the image bytes too (media_blobs cascades). For older images that
+  // were uploaded to Cloudinary, only the library entry is removed here.
   await prisma.media.delete({ where: { id } })
 
   return NextResponse.json({ success: true })

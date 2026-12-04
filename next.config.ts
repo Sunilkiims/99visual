@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
       },
+      // Images uploaded in the admin and stored in PostgreSQL
+      // (app/api/media/[id]/route.ts).
+      {
+        protocol: 'https',
+        hostname: 'www.99visual.com',
+        pathname: '/api/media/**',
+      },
     ],
   },
   // Static media under /public (video clips, images, fonts) is content-

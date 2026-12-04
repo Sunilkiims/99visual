@@ -91,8 +91,20 @@ model Media {
   mimeType  String
   createdAt DateTime @default(now())
   posts     Post[]
+  // Image bytes for uploads stored in PostgreSQL. Kept in its own table so
+  // that loading a Media row (e.g. a post's featured image) never pulls the
+  // file itself. Older images uploaded to Cloudinary have no blob.
+  blob      MediaBlob?
 
   @@map("media")
+}
+
+model MediaBlob {
+  mediaId String @id
+  data    Bytes
+  media   Media  @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@map("media_blobs")
 }
 
 model Post {
