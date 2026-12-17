@@ -216,11 +216,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/post002",
-        destination: "/insights",
-        permanent: true,
-      },
-      {
         source: "/:year(\\d{4})",
         destination: "/insights",
         permanent: true,
