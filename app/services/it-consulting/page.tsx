@@ -54,6 +54,7 @@ import {
   orgSchema,
   localBusinessSchema,
   websiteSchema,
+  faqSchema,
   jsonLdString,
 } from "@/lib/schema";
 
@@ -69,10 +70,10 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   // Brand suffix is appended by the root layout's title template.
-  title: "IT Consulting: Cloud, Cybersecurity & IoT",
+  title: "IT Consulting & Support in Bangalore",
 
   description:
-    "End-to-end IT consulting: infrastructure planning, cloud migration (AWS, Azure, GCP), cybersecurity, IoT integration and IT project management.",
+    "IT consulting and support company in Bangalore: cloud migration, cybersecurity, IT infrastructure, annual maintenance contracts (AMC), server and network setup.",
 
   metadataBase: new URL(BASE_SAFE),
 
@@ -93,7 +94,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title:       "IT Consulting Services | Cloud, Cybersecurity, Infrastructure & IoT",
+    title:       "IT Consulting & Support in Bangalore | 99 Visual Solutions",
     description: "From cloud migration and cybersecurity to IT infrastructure, software consulting, IoT integration, and project management — 99 Visual Solutions delivers strategic IT consulting worldwide.",
     url:         PAGE_CANONICAL,
     siteName:    "99 Visual Solutions",
@@ -112,7 +113,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card:        "summary_large_image",
-    title:       "IT Consulting | Cloud, Cybersecurity & IoT — 99 Visual Solutions",
+    title:       "IT Consulting & Support in Bangalore | 99 Visual Solutions",
     description: "Cloud migration, cybersecurity, IT infrastructure, IoT integration & software consulting — strategic IT solutions by 99 Visual Solutions for businesses worldwide.",
     site:        "@99VisualSoluti1",
     creator:     "@99VisualSoluti1",
@@ -199,20 +200,50 @@ const itcServiceNode = {
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Project Management & Support" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Software & Application Consulting" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IoT & Smart Device Integration" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Annual Maintenance Contracts (AMC)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Server, Network & Hardware Installation" } },
     ],
   },
 };
 
-// FAQPage markup removed: Google requires FAQ structured data to mirror
-// question/answer text that is visible on the page, and this page renders
-// no FAQ section. Markup for invisible content is a structured-data policy
-// violation (risk of a manual action). Re-add it alongside a visible FAQ.
+// ─────────────────────────────────────────────────────────────────────────────
+// FAQ — rendered visibly on the page; the schema is built from the same copy.
+// Answers stick to what lib/knowledge.ts confirms about the service.
+// ─────────────────────────────────────────────────────────────────────────────
+const itcFaqs = [
+  {
+    question: "What does an IT consultant do for a small business?",
+    answer:   "An IT consultant looks at the systems you use now, finds what is slow, risky or costing too much, and recommends what to fix first. For a small business that often means choosing the right software or hosting, planning a move to the cloud, improving security, or comparing vendors before you commit a budget.",
+  },
+  {
+    question: "How much does IT consulting cost?",
+    answer:   "It depends on the scope, the number of systems and integrations involved, the technology and the timeline, so we quote each project after a short discovery call. There is no obligation attached to that first conversation.",
+  },
+  {
+    question: "Do you offer annual maintenance contracts (AMC)?",
+    answer:   "Yes. An AMC covers preventive maintenance, troubleshooting and regular technical support for your IT infrastructure. It suits businesses that want scheduled support instead of calling someone each time something breaks.",
+  },
+  {
+    question: "Can you move our old software or server to the cloud?",
+    answer:   "Yes. We start by assessing the current system: what it does, what is fragile and which data has to be preserved. Only then do we recommend a migration plan and timeline, because older systems often have undocumented dependencies.",
+  },
+  {
+    question: "Do you work with companies outside Bangalore?",
+    answer:   "Yes. We are based in Bengaluru and work with clients across India, the USA, the UK, the UAE and Australia. Consulting, cloud and software work can be done remotely. For on-site work outside Bengaluru, ask us about your location first.",
+  },
+];
+
+const itcFaqNode = {
+  ...faqSchema(itcFaqs),
+  "@id": `${PAGE_CANONICAL}#faq`,
+  mainEntityOfPage: { "@id": `${PAGE_CANONICAL}#webpage` },
+};
 
 const itcPageNode = {
   "@type":         "WebPage",
   "@id":           `${PAGE_CANONICAL}#webpage`,
   "url":           PAGE_CANONICAL,
-  "name":          "IT Consulting Services | Cloud, Cybersecurity & IoT — 99 Visual Solutions",
+  "name":          "IT Consulting & Support in Bangalore | 99 Visual Solutions",
   "description":   "End-to-end IT consulting: infrastructure planning, cloud migration, cybersecurity, IoT integration, software consulting, and IT project management by 99 Visual Solutions.",
   "inLanguage":    "en",
   "datePublished": DATE_PUBLISHED,
@@ -245,6 +276,7 @@ const itcGraph = buildGraph(
   itcPageNode,
   itcBreadcrumbNode,
   itcServiceNode,
+  itcFaqNode,
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -316,6 +348,22 @@ const services = [
     bullets: ["IoT device connectivity & architecture design", "Smart automation & sensor integration", "Real-time data monitoring, analytics & reporting dashboards"],
     icon: <FaMicrochip />,
   },
+];
+
+const onsiteServices = [
+  { title: "Annual Maintenance Contracts (AMC)", description: "Preventive maintenance, troubleshooting and regular technical support for your office IT, on a schedule." },
+  { title: "Server Installation",                description: "Setup, configuration, connectivity and maintenance support for new or replacement servers." },
+  { title: "Router & Network Setup",             description: "Router installation, network configuration and help with everyday connectivity problems." },
+  { title: "CCTV Installation",                  description: "Camera installation, network connection and basic troubleshooting." },
+  { title: "Biometric Attendance & Access",      description: "Installation and configuration of systems that record attendance or control entry." },
+  { title: "Operating System Upgrades",          description: "Compatibility checks before upgrading Windows or another operating system, and support afterwards." },
+];
+
+const steps = [
+  { title: "1. Discovery call",  description: "A short conversation about your business, the problem and what you already use." },
+  { title: "2. Assessment",      description: "We review your current systems to see what works, what is fragile and which data must be protected." },
+  { title: "3. Scoped proposal", description: "You get a proposal setting out what is included, the approach and the cost." },
+  { title: "4. Phased delivery", description: "We start with the changes that bring the most benefit for the least risk." },
 ];
 
 function serviceById(id: string) {
@@ -526,6 +574,7 @@ export default function ITConsulting() {
         .itc-benefits__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
         @media(max-width:1024px){.itc-benefits__grid{grid-template-columns:repeat(2,1fr);}}
         @media(max-width:640px){.itc-benefits__grid{grid-template-columns:1fr;}}
+        @media(min-width:1025px){.itc-benefits__grid--steps{grid-template-columns:repeat(4,1fr);}}
         .itc-benefit-card{background:var(--itc-surface);border:1px solid var(--itc-line);border-radius:16px;padding:1.8rem 1.7rem;transition:border-color .2s ease,transform .2s ease;}
         .itc-benefit-card:hover{border-color:var(--itc-blue);transform:translateY(-3px);}
         .itc-benefit-card__icon{width:40px;height:40px;border-radius:10px;background:rgba(46,92,255,.08);color:var(--itc-blue);display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1.1rem;}
@@ -582,16 +631,16 @@ export default function ITConsulting() {
                   a <p> with the same class (previously the H1 was the tagline). */}
               <h1 className="itc-hero__eyebrow" id="itc-hero-heading">
                 <span className="itc-hero__dot" aria-hidden="true" />
-                IT Consulting Services
+                IT Consulting & Support Services in Bangalore
               </h1>
               <p className="itc-hero__h1">
                 Technology strategy measured<br />in <em>uptime</em>, not slides
               </p>
               <div className="itc-hero__rule" aria-hidden="true" />
               <p className="itc-hero__sub">
-                Cloud migration, cybersecurity, infrastructure planning, IoT
-                integration, and IT project management — end-to-end consulting
-                that prepares your business for the digital future.
+                Cloud migration, cybersecurity, infrastructure planning and IT
+                project management, plus on-site setup and maintenance for
+                offices that need hands-on support.
               </p>
 
               <div className="itc-hero__actions">
@@ -690,6 +739,78 @@ export default function ITConsulting() {
                   <div className="itc-benefit-card__icon" aria-hidden="true">{b.icon}</div>
                   <div className="itc-benefit-card__title">{b.title}</div>
                   <p className="itc-benefit-card__desc">{b.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ ON-SITE SUPPORT ═══════════════════════════════════════════════ */}
+        <section className="itc-benefits" id="it-support" aria-labelledby="itc-onsite-heading" style={{ background: "var(--itc-surface)" }}>
+          <div className="itc-benefits__inner">
+            <div className="itc-benefits__head">
+              <span className="itc-benefits__label">On-Site IT Support</span>
+              <h2 className="itc-benefits__h2" id="itc-onsite-heading">
+                IT support and <em>AMC services</em> in Bangalore
+              </h2>
+              <p className="itc-benefits__sub">
+                Consulting decides what to do. Our support team also handles the
+                hands-on work, from installing servers to keeping the office
+                network running.
+              </p>
+            </div>
+            <div className="itc-benefits__grid">
+              {onsiteServices.map((o) => (
+                <div className="itc-benefit-card" key={o.title}>
+                  <h3 className="itc-benefit-card__title">{o.title}</h3>
+                  <p className="itc-benefit-card__desc">{o.description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ══ PROCESS ═══════════════════════════════════════════════════════ */}
+        <section className="itc-benefits" aria-labelledby="itc-process-heading">
+          <div className="itc-benefits__inner">
+            <div className="itc-benefits__head">
+              <span className="itc-benefits__label">How It Works</span>
+              <h2 className="itc-benefits__h2" id="itc-process-heading">
+                How an <em>IT consulting</em> project runs
+              </h2>
+            </div>
+            <div className="itc-benefits__grid itc-benefits__grid--steps">
+              {steps.map((st) => (
+                <div className="itc-benefit-card" key={st.title}>
+                  <h3 className="itc-benefit-card__title">{st.title}</h3>
+                  <p className="itc-benefit-card__desc">{st.description}</p>
+                </div>
+              ))}
+            </div>
+            <p className="itc-benefits__sub" style={{ textAlign: "center", marginTop: "2rem" }}>
+              Need the software built too? See our{" "}
+              <Link href="/services/website-development" style={{ color: "var(--itc-blue)", textDecoration: "underline" }}>website and web app development</Link>{" "}
+              and{" "}
+              <Link href="/services/automation-testing" style={{ color: "var(--itc-blue)", textDecoration: "underline" }}>software testing</Link>{" "}
+              services.
+            </p>
+          </div>
+        </section>
+
+        {/* ══ FAQ ═══════════════════════════════════════════════════════════ */}
+        <section className="itc-benefits" id="faq" aria-labelledby="itc-faq-heading" style={{ background: "var(--itc-surface)" }}>
+          <div className="itc-benefits__inner" style={{ maxWidth: 820 }}>
+            <div className="itc-benefits__head">
+              <span className="itc-benefits__label">FAQ</span>
+              <h2 className="itc-benefits__h2" id="itc-faq-heading">
+                IT consulting <em>questions</em>
+              </h2>
+            </div>
+            <div style={{ display: "grid", gap: "1rem" }}>
+              {itcFaqs.map((f) => (
+                <div className="itc-benefit-card" key={f.question}>
+                  <h3 className="itc-benefit-card__title">{f.question}</h3>
+                  <p className="itc-benefit-card__desc">{f.answer}</p>
                 </div>
               ))}
             </div>
