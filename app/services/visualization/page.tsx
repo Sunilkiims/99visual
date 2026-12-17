@@ -69,10 +69,10 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   // Brand suffix is appended by the root layout's title template.
-  title: "3D Visualization & Architectural Rendering",
+  title: "3D & Architectural Visualization Services",
 
   description:
-    "Photorealistic architectural rendering, 3D walkthrough animation, product visualization and scan-to-BIM modeling for architects, developers and product designers.",
+    "3D, architectural and construction visualization services: photorealistic renders, walkthrough animation and BIM modeling for architects, developers and contractors.",
 
   metadataBase: new URL(BASE_SAFE),
 
@@ -97,7 +97,7 @@ export const metadata: Metadata = {
     url:         PAGE_CANONICAL,
     siteName:    "99 Visual Solutions",
     locale:      "en_US",
-    title:       "3D Visualization & Architectural Rendering Services | 99 Visual Solutions",
+    title:       "3D & Architectural Visualization Services | 99 Visual Solutions",
     description: "Photorealistic architectural renders, 3D walkthrough animation, product visualization and scan-to-BIM modeling — built in-house, delivered on a fixed production timeline.",
     images: [
       {
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     card:        "summary_large_image",
     site:        "@99VisualSoluti1",
     creator:     "@99VisualSoluti1",
-    title:       "3D Visualization & Architectural Rendering | 99 Visual Solutions",
+    title:       "3D & Architectural Visualization Services | 99 Visual Solutions",
     description: "Photorealistic architectural renders, CAD modeling, product visualization & 3D walkthroughs — crafted for architects, developers & designers worldwide.",
     images: [
       {
@@ -162,6 +162,7 @@ const vizServiceNode = {
     itemListElement: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Architectural Exterior Rendering" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Architectural Interior Rendering" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Construction Visualization" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "3D Walkthrough Animation" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Product Visualization" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "CAD Drafting & Modeling" } },
@@ -222,7 +223,7 @@ const vizPageNode = {
   "@type":       "WebPage",
   "@id":         `${PAGE_CANONICAL}#webpage`,
   url:           PAGE_CANONICAL,
-  name:          "3D Visualization & Architectural Rendering | 99 Visual Solutions",
+  name:          "3D & Architectural Visualization Services | 99 Visual Solutions",
   description:   "Photorealistic architectural rendering, 3D walkthrough animation, product visualization and scan-to-BIM modeling for architects, developers & product designers worldwide.",
   inLanguage:    "en",
   datePublished: DATE_PUBLISHED,
@@ -461,7 +462,7 @@ function HeroSection() {
               the H1 was the tagline, which names no service. */}
           <h1 className="viz-hero__eyebrow" id="viz-hero-heading">
             <span className="viz-hero__dot" aria-hidden="true" />
-            Architectural Rendering & 3D Visualization
+            3D & Architectural Visualization Services
           </h1>
 
           <p className="viz-hero__h1">
@@ -602,6 +603,75 @@ function OfferingsSection() {
               <p className="viz-offering-card__desc">{o.description}</p>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CONSTRUCTION VISUALIZATION SECTION
+// Reuses the .viz-intro / .viz-who styles.
+// ─────────────────────────────────────────────────────────────────────────────
+const constructionUses = [
+  {
+    title: "Planning & Public Consultation",
+    desc:  "Exterior renders built to scale, with the specified materials and site-accurate sunlight, so planners and residents can see how the finished building will sit on its site.",
+  },
+  {
+    title: "Tenders & Client Presentations",
+    desc:  "Still renders and walkthrough animation that show a client or tender panel the finished project, including people who don't read technical drawings.",
+  },
+  {
+    title: "Design Coordination",
+    desc:  "BIM modeling that brings architectural, structural and MEP elements into one model, so clashes can be resolved on screen before work reaches the site.",
+  },
+  {
+    title: "Renovation & Existing Buildings",
+    desc:  "LiDAR scans processed into 3D models and CAD drawings, giving the visualization an accurate base when as-built drawings are missing or out of date.",
+  },
+  {
+    title: "Pre-Construction Sales",
+    desc:  "Exterior views, interior unit renders and 3D floor plans that let developers market a project before there is a finished unit to visit.",
+  },
+];
+
+function ConstructionSection() {
+  return (
+    <section className="viz-who" aria-labelledby="viz-construction-heading" id="construction-visualization">
+      <div className="viz-who__inner">
+        <div className="viz-who__head">
+          <span className="viz-who__label">For Contractors & Developers</span>
+          <h2 className="viz-who__h2" id="viz-construction-heading">
+            Construction <em>visualization services</em>
+          </h2>
+          <div className="viz-who__rule" aria-hidden="true" style={{ marginBottom: "1.8rem" }} />
+          <p className="viz-intro__p">
+            Construction visualization (or visualisation, in UK spelling) turns
+            drawings, CAD files and BIM models into images and animation that show
+            a project before it is built. We produce it for contractors,
+            developers and design teams who need clients, planners and site teams
+            to agree on the same picture.
+          </p>
+        </div>
+        <div className="viz-who__grid">
+          {constructionUses.map((c) => (
+            <div className="viz-who-card" key={c.title}>
+              <h3 className="viz-who-card__title">{c.title}</h3>
+              <p className="viz-who-card__desc">{c.desc}</p>
+            </div>
+          ))}
+          <div className="viz-who-card">
+            <h3 className="viz-who-card__title">What We Need to Start</h3>
+            <p className="viz-who-card__desc">
+              DWG or DXF files, PDF plans, sketches or site photos. If the site
+              needs surveying or mapping first, see our{" "}
+              <Link href="/services/cad-gis-photogrammetry" style={{ color: "var(--viz-blue)", textDecoration: "underline" }}>
+                CAD, GIS and photogrammetry services
+              </Link>
+              .
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -943,6 +1013,8 @@ export default function VisualizationPage() {
         <WhoSection />
 
         <OfferingsSection />
+
+        <ConstructionSection />
 
         <div id="services">
           <Services />
