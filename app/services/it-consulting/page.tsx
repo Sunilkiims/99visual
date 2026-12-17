@@ -631,7 +631,7 @@ export default function ITConsulting() {
                   a <p> with the same class (previously the H1 was the tagline). */}
               <h1 className="itc-hero__eyebrow" id="itc-hero-heading">
                 <span className="itc-hero__dot" aria-hidden="true" />
-                IT Consulting & Support Services in Bangalore
+                IT Consulting & Support in Bangalore
               </h1>
               <p className="itc-hero__h1">
                 Technology strategy measured<br />in <em>uptime</em>, not slides
