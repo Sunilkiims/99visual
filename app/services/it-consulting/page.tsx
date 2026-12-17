@@ -284,7 +284,7 @@ const itcGraph = buildGraph(
 // ─────────────────────────────────────────────────────────────────────────────
 const benefits = [
   { icon: <FaCogs />,           title: "Tailored IT Strategies",       description: "We align IT strategies with your business goals, ensuring technology drives growth, efficiency, and innovation across every department and process." },
-  { icon: <FaShieldAlt />,      title: "Robust Cybersecurity",         description: "Protect your business from threats with proactive monitoring, security audits, penetration testing, and compliance-driven solutions tailored to your industry." },
+  { icon: <FaShieldAlt />,      title: "Robust Cybersecurity",         description: "Protect your business from threats with monitoring, security reviews and secure access control, plus advice on whether you need a specialist penetration test." },
   { icon: <FaNetworkWired />,   title: "Infrastructure Modernisation", description: "Upgrade outdated systems with scalable, future-ready IT infrastructure designed for seamless performance, high availability, and cost efficiency." },
   { icon: <FaCloud />,          title: "Cloud Enablement",             description: "We help you migrate to the cloud securely and efficiently on AWS, Azure, or GCP — optimising costs, improving scalability, and enabling digital transformation." },
   { icon: <FaProjectDiagram />, title: "Expert IT Project Management", description: "From planning to execution, we ensure IT projects are delivered on time, within scope, and aligned with ROI goals through structured agile delivery." },
@@ -523,6 +523,7 @@ export default function ITConsulting() {
         .itc-ticker__item{display:flex;align-items:center;gap:.4rem;font-family:'IBM Plex Mono',monospace;font-size:clamp(.68rem,1.8vw,.8rem);color:rgba(255,255,255,.65);white-space:nowrap;}
         .itc-ticker__item b{color:rgba(255,255,255,.45);}
         .itc-ticker__pass{color:var(--itc-green);}
+        .itc-ticker__caption{font-family:'Inter',sans-serif;font-size:.68rem;color:rgba(255,255,255,.6);text-align:right;margin:.2rem 1.5rem 0 0;}
         @media(max-height:520px){
           .itc-hero__ticker-bar{ padding-top:.75rem; }
         }
@@ -664,6 +665,7 @@ export default function ITConsulting() {
                 ))}
               </div>
             </div>
+            <p className="itc-ticker__caption">Example output, not live data</p>
           </div>
         </section>
 
@@ -754,7 +756,7 @@ export default function ITConsulting() {
                 IT support and <em>AMC services</em> in Bangalore
               </h2>
               <p className="itc-benefits__sub">
-                Consulting decides what to do. Our support team also handles the
+                Consulting decides what to do. We also handle the
                 hands-on work, from installing servers to keeping the office
                 network running.
               </p>
