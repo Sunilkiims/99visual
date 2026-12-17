@@ -619,8 +619,8 @@ const constructionUses = [
     desc:  "Exterior renders built to scale, with the specified materials and site-accurate sunlight, so planners and residents can see how the finished building will sit on its site.",
   },
   {
-    title: "Tenders & Client Presentations",
-    desc:  "Still renders and walkthrough animation that show a client or tender panel the finished project, including people who don't read technical drawings.",
+    title: "Client & Stakeholder Presentations",
+    desc:  "Still renders and walkthrough animation that show clients, investors and other stakeholders the finished project, including people who don't read technical drawings.",
   },
   {
     title: "Design Coordination",
