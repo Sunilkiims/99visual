@@ -141,8 +141,30 @@ const nextConfig: NextConfig = {
       },
 
       // ── Old WordPress pages ────────────────────────────────────────────────
-      // Found in Bing's URL history from the WordPress site; no rule existed
-      // for them, so they were 404ing.
+      // Found in Bing's URL history and in the WordPress database
+      // (Tw1nqDA_posts, permalinks /%postname%/) before WordPress was retired.
+      {
+        source: "/home",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/under-construction",
+        destination: "/",
+        permanent: true,
+      },
+      // The three WordPress blog posts were all about marketing and organic
+      // search; the closest live page is Digital Marketing & SEO.
+      {
+        source: "/post002",
+        destination: "/services/digital-marketing-seo",
+        permanent: true,
+      },
+      {
+        source: "/the-hottest-trend-for-2024-in-organic-growth",
+        destination: "/services/digital-marketing-seo",
+        permanent: true,
+      },
       {
         source: "/about-us",
         destination: "/about",
@@ -155,7 +177,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/connecting-dots",
-        destination: "/insights",
+        destination: "/services/digital-marketing-seo",
         permanent: true,
       },
 
@@ -167,7 +189,9 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/:type(post|page|category|post_tag|author|attachment|elementor_library)-sitemap:n(\\d*).xml",
+        // Any "<type>-sitemap<n>.xml" (post, page, services, dt_team,
+        // product_cat ...); /sitemap.xml itself has no hyphen, so is untouched.
+        source: "/:type([a-z_]+)-sitemap:n(\\d*).xml",
         destination: "/sitemap.xml",
         permanent: true,
       },
@@ -217,6 +241,11 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:year(\\d{4})",
+        destination: "/insights",
+        permanent: true,
+      },
+      {
+        source: "/:year(\\d{4})/:month(\\d{2})/:day(\\d{2})/:slug",
         destination: "/insights",
         permanent: true,
       },
