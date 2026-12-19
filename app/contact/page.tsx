@@ -41,8 +41,9 @@ import {
 // METADATA
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  // `absolute` — already contains the brand; prevents a duplicated suffix.
-  title: { absolute: "Contact 99 Visual Solutions | Free Quote — Web, 3D & SEO" },
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "Contact Us",
 
   description:
     "Contact 99 Visual Solutions in Bangalore for a free consultation on web development, 3D visualization, SEO and marketing. We reply within 24 business hours.",

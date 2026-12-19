@@ -61,7 +61,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const canonicalPath = page > 1 ? `/insights?page=${page}` : '/insights'
   const canonicalUrl = `${BASE}${canonicalPath}`
 
-  const baseTitle = 'Industry Insights & Expert Perspectives'
+  const baseTitle = 'Insights'
   const title = page > 1 ? `${baseTitle} – Page ${page}` : baseTitle
   const description =
     page > 1

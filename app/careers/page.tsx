@@ -68,8 +68,9 @@ import {
 // METADATA — unchanged
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  // `absolute` — already contains the brand; prevents a duplicated suffix.
-  title: { absolute: "Careers at 99 Visual Solutions | Web Developer & Design Jobs" },
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "Careers",
 
   description:
     "Join 99 Visual Solutions: remote roles for web developers, UI/UX designers, 3D visualization artists and digital marketing specialists. See open positions.",

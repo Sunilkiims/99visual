@@ -28,7 +28,7 @@ const indexable = workIndexIsIndexable()
 const updated = latestCaseStudyUpdate()
 
 export const metadata: Metadata = {
-  title: 'Our Work: Case Studies',
+  title: 'Our Work',
   description: DESCRIPTION,
   alternates: { canonical: `${BASE}/work` },
   openGraph: {

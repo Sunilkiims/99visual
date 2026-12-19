@@ -68,8 +68,10 @@ const PAGE_CANONICAL = `${BASE_SAFE}/services/visualization`;
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  // Brand suffix is appended by the root layout's title template.
-  title: "3D & Architectural Visualization Services",
+  // Starts with the exact sitelink label (lib/sitelinks.ts) so Google's
+  // sitelink reads that first, then keeps the ranking keywords. The layout
+  // template appends the brand.
+  title: "3D Visualization & Architectural Rendering",
 
   description:
     "3D, architectural and construction visualization services: photorealistic renders, walkthrough animation and BIM modeling for architects, developers and contractors.",

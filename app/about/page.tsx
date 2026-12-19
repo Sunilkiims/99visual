@@ -67,9 +67,9 @@ import {
 // METADATA — unchanged from prior revision
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  // `absolute` — this title already names the brand, so the root layout's
-  // "%s | 99 Visual Solutions" template must not append it a second time.
-  title: { absolute: "About 99 Visual Solutions | IT & 3D Visualization Bangalore" },
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "About Us",
 
   description:
     "Meet 99 Visual Solutions, a Bengaluru IT company founded in 2020, with 500+ projects in web development, 3D visualisation, CAD, GIS, SEO and IT consulting.",
