@@ -22,6 +22,13 @@ import { BASE } from '@/lib/schema'
 // ─────────────────────────────────────────────────────────────────────────────
 const PRIVATE_PATHS = ['/api/', '/admin', '/login']
 
+// Public images (article featured images, OG images) are served from
+// /api/media/<id>. Search Console reported them "Blocked by robots.txt",
+// so Google could not use them for rendering, Google Images or Discover.
+// The longer, more specific Allow wins over Disallow: /api/ in Google's
+// robots.txt matching.
+const PUBLIC_API_PATHS = ['/api/media/']
+
 const ALLOWED_AI_AGENTS = [
   'ClaudeBot',
   'Claude-User',
@@ -54,8 +61,8 @@ const BLOCKED_AGENTS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: PRIVATE_PATHS },
-      { userAgent: ALLOWED_AI_AGENTS, allow: '/', disallow: PRIVATE_PATHS },
+      { userAgent: '*', allow: ['/', ...PUBLIC_API_PATHS], disallow: PRIVATE_PATHS },
+      { userAgent: ALLOWED_AI_AGENTS, allow: ['/', ...PUBLIC_API_PATHS], disallow: PRIVATE_PATHS },
       { userAgent: BLOCKED_AGENTS, disallow: '/' },
     ],
     sitemap: `${BASE}/sitemap.xml`,

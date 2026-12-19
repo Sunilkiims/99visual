@@ -24,7 +24,7 @@ const WORDPRESS_SEARCH_PARAM = 's'
 // the WordPress install was retired. None of it has a counterpart here, and
 // redirecting fake content would pass it off as real, so it is 410 Gone.
 const WORDPRESS_DEMO_PATHS =
-  /^\/(dt_team|team|dt_testimonials|testimonials|product-category|product-tag|product|shop|cart|checkout|my-account|project|portfolio|hello-world|sample-page)(\/|$)/
+  /^\/(elements_list|dt_team|team|dt_testimonials|testimonials|product-category|product-tag|product|shop|cart|checkout|my-account|project|portfolio|hello-world|sample-page)(\/|$)/
 
 // WordPress's "plain" permalinks (/?p=123, /?page_id=1481 ...) all loaded the
 // homepage here as a 200 duplicate. Send them to the clean homepage instead.
@@ -86,6 +86,7 @@ export const config = {
     '/wp-login.php',
     '/xmlrpc.php',
     // Old WordPress theme demo content and shop (see WORDPRESS_DEMO_PATHS).
+    '/elements_list/:path*',
     '/dt_team/:path*',
     '/team/:path*',
     '/dt_testimonials/:path*',
