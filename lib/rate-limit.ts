@@ -2,8 +2,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Minimal fixed-window rate limiter held in memory.
 //
-// Limits: on Vercel each warm serverless instance keeps its own counters and
-// a cold start resets them, so this slows down password guessing and
+// Limits: each running server process keeps its own counters and a restart
+// resets them, so this slows down password guessing and
 // scripted abuse but is not a hard guarantee. A shared, database-backed
 // limiter is planned with the marketing-workflow migration (Phase 5), and
 // will replace this behind the same function signature.
@@ -48,7 +48,7 @@ export function clearHits(key: string): void {
   buckets.delete(key)
 }
 
-/** Best-effort client IP from Vercel's forwarding headers. */
+/** Best-effort client IP from the hosting proxy's forwarding headers. */
 export function clientIp(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()

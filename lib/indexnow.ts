@@ -9,18 +9,19 @@
 // change the key, rename that file to match.
 
 import { BASE } from '@/lib/schema'
+import { isProductionSite } from '@/lib/environment'
 
 export const INDEXNOW_KEY = 'd05f66a70518d17975748117598809bb'
 
 const ENDPOINT = 'https://api.indexnow.org/indexnow'
 
 /**
- * Submits URLs to IndexNow. Runs only on the production deployment, so
+ * Submits URLs to IndexNow. Runs only on the live site (lib/environment.ts), so
  * previews and local development never ping search engines. Never throws:
  * a failed ping must not fail the save that triggered it.
  */
 export async function submitToIndexNow(urls: string[]): Promise<void> {
-  if (process.env.VERCEL_ENV !== 'production') return
+  if (!isProductionSite()) return
   const urlList = [...new Set(urls)].filter((u) => u.startsWith(`${BASE}/`) || u === BASE)
   if (urlList.length === 0) return
 

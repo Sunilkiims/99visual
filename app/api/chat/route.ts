@@ -173,7 +173,7 @@ function validateChatRequest(body: unknown): { ok: true; data: ChatRequestBody }
 // Visitor-facing confirmation email goes through Resend, since cold outbound
 // mail from a personal Gmail account risks spam-folder placement.
 //
-// Required env vars (Vercel → Settings → Environment Variables):
+// Required env vars (set in the hosting panel's environment variables):
 //   EMAIL_USER, EMAIL_PASS  — Gmail address + App Password (internal notification)
 //   LEAD_EMAIL              — inbox that receives lead notifications (usually = EMAIL_USER)
 //   RESEND_API_KEY          — from resend.com dashboard
@@ -283,7 +283,7 @@ async function sendLeadEmail(lead: Lead, state: ConversationState, location: Loc
   const toAddress = process.env.LEAD_EMAIL || process.env.EMAIL_USER;
 
   if (!toAddress) {
-    console.error("[99Visual] Skipping lead email — no destination address. Set LEAD_EMAIL in Vercel.");
+    console.error("[99Visual] Skipping lead email — no destination address. Set LEAD_EMAIL in the hosting environment variables.");
     return;
   }
 
@@ -369,7 +369,7 @@ async function sendConfirmationEmail(lead: Lead): Promise<void> {
 
   const fromAddress = process.env.RESEND_FROM;
   if (!fromAddress) {
-    console.error("[99Visual] Skipping visitor confirmation — set RESEND_FROM in Vercel.");
+    console.error("[99Visual] Skipping visitor confirmation — set RESEND_FROM in the hosting environment variables.");
     return;
   }
 
