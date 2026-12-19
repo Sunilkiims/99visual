@@ -30,7 +30,7 @@ test('site navigation schema lists every section with position and absolute URL'
   });
 });
 
-// Each page's own <title> must be exactly its sitelink label (the root
+// Each page's own <title> must start with its sitelink label (the root
 // layout's template appends "| 99 Visual Solutions"), so the title signal
 // matches the navigation signal.
 const PAGE_FILES: Record<string, string> = {
@@ -52,8 +52,9 @@ test('page titles match sitelink labels', () => {
       continue;
     }
     const src = readFileSync(PAGE_FILES[href], 'utf8');
-    const ok = src.includes(`title: "${label}",`) || src.includes(`title: '${label}',`);
-    assert.ok(ok, `${href} should have title "${label}"`);
+    // Service pages: label first, then keywords. Other pages: label only.
+    const ok = new RegExp(`\\btitle: ["']${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^"']*["'],`).test(src);
+    assert.ok(ok, `${href} title should start with "${label}"`);
   }
 });
 

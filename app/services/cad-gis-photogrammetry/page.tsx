@@ -103,9 +103,10 @@ const PAGE_URL  = `${BASE_SAFE}${PAGE_PATH}`;
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
-  // this page reads exactly that; the layout template appends the brand.
-  title: "CAD, GIS & LiDAR",
+  // Starts with the exact sitelink label (lib/sitelinks.ts) so Google's
+  // sitelink reads that first, then keeps the ranking keywords. The layout
+  // template appends the brand.
+  title: "CAD, GIS & LiDAR Services in India",
 
   description:
     "CAD drafting, GIS mapping, drone photogrammetry, LiDAR point cloud processing and terrain modeling for infrastructure, engineering and construction projects.",

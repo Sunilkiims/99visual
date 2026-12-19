@@ -114,9 +114,10 @@ const META_DESCRIPTION =
   "Digital marketing and SEO services from a Bengaluru team: technical, on-page and local SEO, Google Ads, social, content, email and conversion work, reported honestly.";
 
 export const metadata: Metadata = {
-  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
-  // this page reads exactly that; the layout template appends the brand.
-  title: "Digital Marketing & SEO",
+  // Starts with the exact sitelink label (lib/sitelinks.ts) so Google's
+  // sitelink reads that first, then keeps the ranking keywords. The layout
+  // template appends the brand.
+  title: "Digital Marketing & SEO Company in Bangalore",
   description: META_DESCRIPTION,
   metadataBase: new URL(BASE_SAFE),
   alternates: { canonical: PAGE_CANONICAL },
