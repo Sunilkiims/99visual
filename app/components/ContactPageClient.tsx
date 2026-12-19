@@ -32,6 +32,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Link from 'next/link';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // TESTIMONIALS DATA — unchanged
@@ -715,7 +716,7 @@ export default function ContactPageClient() {
         <nav className="sr-only" aria-label="Breadcrumb" aria-hidden="true">
           <ol style={{ listStyle:"none", margin:0, padding:0 }}>
             <li>
-              <a href="/"><span>Home</span></a>
+              <Link href="/"><span>Home</span></Link>
             </li>
             <li>
               <a href="/contact" aria-current="page"><span>Contact</span></a>
@@ -1003,7 +1004,7 @@ export default function ContactPageClient() {
       <section className="ct-cta" aria-labelledby="ct-cta-heading">
         <div className="ct-cta__orb" aria-hidden="true" />
         <div className="ct-cta__content">
-          <span className="ct-cta__eyebrow">Let's Talk</span>
+          <span className="ct-cta__eyebrow">Let&apos;s Talk</span>
           <h2 className="ct-cta__h2" id="ct-cta-heading">
             Ready to start your<br /><em>next project?</em>
           </h2>

@@ -27,6 +27,7 @@ import { createPortal } from 'react-dom'
 // (shared with components/ContactForm.tsx, so both forms stay consistent).
 import { getTrackingData, type TrackingData } from '@/lib/leadTracking'
 import { trackLead } from '@/lib/analytics'
+import "./ContactPopup.css";
 
 interface Props {
   isOpen: boolean
@@ -280,7 +281,7 @@ export default function ContactPopup({ isOpen, onClose, postTitle, postUrl }: Pr
               </div>
               <div>
                 <h2 className="text-lg font-semibold leading-tight tracking-tight text-gray-900">
-                  Let's talk
+                  Let&apos;s talk
                 </h2>
                 <p className="mt-0.5 text-xs text-gray-500">
                   Typically replies within a business day
@@ -427,10 +428,10 @@ export default function ContactPopup({ isOpen, onClose, postTitle, postUrl }: Pr
                   Message sent
                 </h3>
                 <p className="mb-1 text-sm leading-relaxed text-gray-500">
-                  Thanks, <span className="font-medium text-[#4F46E5]">{name}</span> — we've got it.
+                  Thanks, <span className="font-medium text-[#4F46E5]">{name}</span> — we&apos;ve got it.
                 </p>
                 <p className="mb-7 text-sm text-gray-500">
-                  We'll follow up at <span className="text-gray-700">{email}</span> shortly.
+                  We&apos;ll follow up at <span className="text-gray-700">{email}</span> shortly.
                 </p>
                 <button
                   type="button"
@@ -446,22 +447,6 @@ export default function ContactPopup({ isOpen, onClose, postTitle, postUrl }: Pr
       </div>
 
       {/* ── Keyframe animations (injected once) ───────────────────────────────── */}
-      <style>{`
-        @keyframes cpOverlayIn {
-          from { opacity: 0; }
-          to   { opacity: 1; }
-        }
-        /* Same gentle scale-in centered dialog at every screen size */
-        @keyframes cpPanelIn {
-          from { opacity: 0; transform: scale(0.96) translateY(12px); }
-          to   { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          div[style*="cpOverlayIn"], div[style*="cpPanelIn"] {
-            animation-duration: 0.01ms !important;
-          }
-        }
-      `}</style>
     </>,
     document.body
   )

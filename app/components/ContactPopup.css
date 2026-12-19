@@ -1,0 +1,16 @@
+/* Styles for ContactPopup.tsx. Moved out of an inline <style> block so the
+   browser can cache them instead of downloading them with every page. */
+@keyframes cpOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* Same gentle scale-in centered dialog at every screen size */
+@keyframes cpPanelIn {
+  from { opacity: 0; transform: scale(0.96) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  div[style*="cpOverlayIn"], div[style*="cpPanelIn"] {
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -13,6 +13,7 @@ import clsx from 'clsx';
 import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaInstagram } from 'react-icons/fa6';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
+import "./header.css";
 
 // Order and labels follow lib/sitelinks.ts (the sections we want Google to
 // show as sitelinks) — the four primary services come first, worded the
@@ -216,131 +217,6 @@ const Header = () => {
 
   return (
     <>
-      <style>{`
-        @keyframes navdot-ping {
-          0%   { transform: scale(1);   opacity: 0.7; }
-          70%  { transform: scale(2.4); opacity: 0;   }
-          100% { transform: scale(2.4); opacity: 0;   }
-        }
-        @keyframes navdot-breathe {
-          0%, 100% { opacity: 1;    transform: scale(1);    }
-          50%       { opacity: 0.75; transform: scale(0.88); }
-        }
-
-        /* ═══════════════════════════════════════════════════════════════
-           SERVICE CARD — running light border
-           ───────────────────────────────────────────────────────────────
-           Technique: a registered custom property (--border-angle) drives
-           the rotation *inside* the conic-gradient itself, instead of
-           rotating the element with 'transform'. That's the fix for the
-           old "clipped at the corners" / "inconsistent per card" bugs:
-           previously an oversized ring div (inset: -45%) was physically
-           rotated and relied on the parent's overflow-hidden to crop it —
-           any mismatch in card size/aspect ratio made the crop look
-           different per card, and corners could clip mid-spin.
-
-           Here the border is produced with a padding + mask-composite
-           trick: the pseudo-element is exactly 'inset: 0' (same box as
-           the card, never larger), and 'padding' + mask "exclude" punches
-           out everything except a thin, constant-width ring hugging the
-           card's own border-radius. Since only the gradient's internal
-           angle changes (not the element's geometry), the ring can never
-           drift outside the card or clip at a corner — and because every
-           card uses the exact same class, keyframes, duration and easing,
-           the motion is identical everywhere. Only the ring's colour
-           (--card-glow) differs per service, set inline per card.
-
-           Play behaviour: the spin is a single pass, not a loop. It's
-           triggered by JS adding the .svc-card--spin class (with a forced
-           reflow) on every hover/focus-in, so the ring always restarts
-           cleanly from 0deg rather than looping continuously or resuming
-           mid-rotation from a previous hover.
-        ═══════════════════════════════════════════════════════════════ */
-        @property --border-angle {
-          syntax: '<angle>';
-          inherits: false;
-          initial-value: 0deg;
-        }
-
-        @keyframes border-spin {
-          to { --border-angle: 360deg; }
-        }
-
-        .svc-card {
-          position: relative;
-          isolation: isolate;
-          --border-angle: 0deg;
-          --card-glow: #f97316;
-          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-          transform: translateY(0);
-        }
-
-        .svc-card:hover,
-        .svc-card:focus-visible {
-          transform: translateY(-4px);
-        }
-
-        /* Rotating light ring — invisible and unanimated at rest. It only
-           becomes visible on hover/focus, and only spins when the
-           .svc-card--spin class is present (added by JS on hover-in). */
-        .svc-card::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          z-index: 0;
-          border-radius: inherit;
-          padding: 1.5px;
-          background: conic-gradient(
-            from var(--border-angle),
-            transparent 0deg,
-            transparent 270deg,
-            color-mix(in srgb, var(--card-glow) 55%, transparent) 315deg,
-            var(--card-glow) 337deg,
-            color-mix(in srgb, var(--card-glow) 55%, transparent) 355deg,
-            transparent 360deg
-          );
-          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          -webkit-mask-composite: xor;
-                  mask-composite: exclude;
-          opacity: 0;
-          animation: none;
-          transition: opacity 0.35s ease;
-          pointer-events: none;
-          will-change: opacity;
-        }
-
-        .svc-card:hover::before,
-        .svc-card:focus-visible::before {
-          opacity: 1;
-        }
-
-        /* One-shot spin: runs exactly once (no infinite loop) and holds
-           its end state via forwards. Toggled on/off by JS. */
-        .svc-card--spin::before {
-          animation: border-spin 1.4s linear 1 forwards;
-        }
-
-        /* Once the single pass finishes, JS (onAnimationEnd) adds this
-           class so the ring fades out and vanishes — even if the mouse
-           is still hovering — instead of sitting there statically.
-           Higher specificity (class + pseudo-class + pseudo-element) is
-           needed so this beats the plain :hover/:focus-visible opacity
-           rule above. */
-        .svc-card--spin-done::before,
-        .svc-card--spin-done:hover::before,
-        .svc-card--spin-done:focus-visible::before {
-          opacity: 0;
-          transition: opacity 0.4s ease;
-        }
-
-        /* Respect reduced-motion: keep the border visible but static
-           instead of forcing a spin on visitors who've opted out. */
-        @media (prefers-reduced-motion: reduce) {
-          .svc-card--spin::before {
-            animation: none;
-          }
-        }
-      `}</style>
 
       <header
         className={clsx(

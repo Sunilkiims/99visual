@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import "./homeslider.css";
 
 type Slide = {
   id: number;
@@ -188,37 +189,6 @@ const HomeSlider: React.FC = () => {
     <div
       className="relative w-full h-screen h-dvh min-h-[520px] max-h-[1000px] overflow-hidden bg-black select-none"
     >
-      <style>{`
-        .slider-label {
-          font-family: 'DM Sans', sans-serif;
-          letter-spacing: 0.18em;
-          font-weight: 500;
-        }
-        .slider-title {
-          font-family: 'Cormorant Garamond', serif;
-          font-weight: 700;
-          line-height: 1.1;
-          letter-spacing: -0.01em;
-        }
-        .slider-description {
-          font-family: 'DM Sans', sans-serif;
-          font-weight: 300;
-          letter-spacing: 0.02em;
-          line-height: 1.7;
-        }
-        .slider-cta {
-          font-family: 'DM Sans', sans-serif;
-          font-weight: 600;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-          font-size: 0.78rem;
-        }
-        .slider-counter {
-          font-family: 'DM Sans', sans-serif;
-          font-weight: 300;
-          letter-spacing: 0.15em;
-        }
-      `}</style>
 
       {/*
         initial={false}: the first slide is server-rendered already visible

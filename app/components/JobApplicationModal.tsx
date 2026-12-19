@@ -18,6 +18,7 @@ const ACCEPTED_TYPES = [
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ];
 const ACCEPTED_EXT = ".pdf,.doc,.docx";
+import "./JobApplicationModal.css";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -173,45 +174,6 @@ export default function JobApplicationModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <style>{`
-        .jam-overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:1.25rem;background:rgba(4,4,6,.72);backdrop-filter:blur(6px);animation:jamFadeIn .2s ease both;}
-        @keyframes jamFadeIn{from{opacity:0}to{opacity:1}}
-        .jam-dialog{position:relative;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;background:#0f0f10;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2.25rem;animation:jamSlideUp .28s cubic-bezier(.22,1,.36,1) both;}
-        @keyframes jamSlideUp{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
-        .jam-close{position:absolute;top:1.1rem;right:1.1rem;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease,color .2s ease;}
-        .jam-close:hover{background:rgba(255,255,255,.1);color:#fff;}
-        .jam-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#f97316;margin-bottom:.6rem;display:block;}
-        .jam-title{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:#fff;margin:0 0 .3rem;line-height:1.2;}
-        .jam-sub{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:300;color:rgba(255,255,255,.5);margin:0 0 1.75rem;}
-        .jam-field{margin-bottom:1.1rem;}
-        .jam-label{display:block;font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.45rem;}
-        .jam-input,.jam-select,.jam-textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.75rem .9rem;font-family:'DM Sans',sans-serif;font-size:.9rem;color:#fff;outline:none;transition:border-color .2s ease,background .2s ease;}
-        .jam-input::placeholder,.jam-textarea::placeholder{color:rgba(255,255,255,.32);}
-        .jam-input:focus,.jam-select:focus,.jam-textarea:focus{border-color:#f97316;background:rgba(255,255,255,.06);}
-        .jam-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-opacity='.5' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2rem;}
-        .jam-select option{background:#0f0f10;color:#fff;}
-        .jam-textarea{resize:vertical;min-height:88px;font-family:'DM Sans',sans-serif;}
-        .jam-row2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
-        @media(max-width:480px){.jam-row2{grid-template-columns:1fr;}}
-        .jam-file{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.18);border-radius:10px;padding:.7rem .9rem;cursor:pointer;transition:border-color .2s ease,background .2s ease;}
-        .jam-file:hover{border-color:#f97316;background:rgba(249,115,22,.05);}
-        .jam-file input{display:none;}
-        .jam-file__label{font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(255,255,255,.6);}
-        .jam-file__name{color:#fff;font-weight:500;}
-        .jam-hint{font-family:'DM Sans',sans-serif;font-size:.72rem;color:rgba(255,255,255,.35);margin-top:.4rem;}
-        .jam-error{font-family:'DM Sans',sans-serif;font-size:.8rem;color:#fb7185;background:rgba(251,113,133,.08);border:1px solid rgba(251,113,133,.25);border-radius:8px;padding:.6rem .8rem;margin-bottom:1rem;}
-        .jam-captcha{display:flex;align-items:center;gap:.6rem;}
-        .jam-captcha-q{font-family:'DM Sans',sans-serif;font-size:.85rem;color:rgba(255,255,255,.7);white-space:nowrap;}
-        .jam-captcha-refresh{background:none;border:none;color:#f97316;font-size:.75rem;cursor:pointer;text-decoration:underline;padding:0;}
-        .jam-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
-        .jam-submit{width:100%;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;color:#080808;background:linear-gradient(135deg,#fbbf24,#f97316);border:none;border-radius:10px;padding:.85rem 1rem;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;margin-top:.4rem;}
-        .jam-submit:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 28px rgba(249,115,22,.35);}
-        .jam-submit:disabled{opacity:.6;cursor:not-allowed;}
-        .jam-success{text-align:center;padding:1.5rem 0;}
-        .jam-success h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;margin:0 0 .5rem;}
-        .jam-success p{font-family:'DM Sans',sans-serif;font-size:.88rem;color:rgba(255,255,255,.55);margin:0 0 1.5rem;}
-        .jam-success button{font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:600;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.7rem 1.5rem;cursor:pointer;}
-      `}</style>
 
       <div
         className="jam-dialog"

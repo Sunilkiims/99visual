@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 
@@ -16,12 +16,26 @@ type Post = {
   featuredImage: { url: string; altText: string | null } | null
 }
 
-const AUTO_ADVANCE_MS = 2500
+// 2.5s was too short to read a card's title and excerpt before it moved.
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION)
+  mq.addEventListener('change', onChange)
+  return () => mq.removeEventListener('change', onChange)
+}
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches
+}
+
+const AUTO_ADVANCE_MS = 5000
 const TRANSITION_MS = 600
 
 export default function InsightsCarousel({ posts }: { posts: Post[] }) {
   const [cardsPerView, setCardsPerView] = useState(3)
   const [isPaused, setIsPaused] = useState(false)
+  // Paused while a card or dot has keyboard focus, so a focused link never
+  // slides out of view (WCAG 2.2.2 / 2.4.7).
+  const [hasFocus, setHasFocus] = useState(false)
   const [index, setIndex] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(true)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -37,8 +51,17 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
     return () => window.removeEventListener('resize', updateCardsPerView)
   }, [])
 
-  const extended = [...posts, ...posts.slice(0, cardsPerView)]
+  // Visitors who ask the OS for reduced motion get no auto-advance; they can
+  // still move through the cards with the dots.
+  const reduceMotion = useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false)
+
+  // The first few cards are repeated at the end so the loop can wrap
+  // smoothly. Those copies are visual only: hidden from screen readers and
+  // the tab order, so each article is announced and focused once.
   const realCount = posts.length
+  // With no more posts than fit on screen there is nothing to scroll, so no
+  // copies either (otherwise the same article showed twice side by side).
+  const extended = realCount > cardsPerView ? [...posts, ...posts.slice(0, cardsPerView)] : posts
 
   const next = useCallback(() => {
     setIsTransitioning(true)
@@ -46,10 +69,10 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
   }, [])
 
   useEffect(() => {
-    if (isPaused || realCount <= cardsPerView) return
+    if (isPaused || hasFocus || reduceMotion || realCount <= cardsPerView) return
     const timer = setInterval(next, AUTO_ADVANCE_MS)
     return () => clearInterval(timer)
-  }, [isPaused, realCount, cardsPerView, next])
+  }, [isPaused, hasFocus, reduceMotion, realCount, cardsPerView, next])
 
   useEffect(() => {
     if (index >= realCount) {
@@ -69,6 +92,10 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
       onMouseLeave={() => setIsPaused(false)}
       onTouchStart={() => setIsPaused(true)}
       onTouchEnd={() => setIsPaused(false)}
+      onFocus={() => setHasFocus(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHasFocus(false)
+      }}
     >
       <div className="overflow-hidden mb-8">
         <div
@@ -79,11 +106,15 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
             transition: isTransitioning ? `transform ${TRANSITION_MS}ms cubic-bezier(0.4, 0, 0.2, 1)` : 'none',
           }}
         >
-          {extended.map((post, i) => (
+          {extended.map((post, i) => {
+            const isCopy = i >= realCount
+            return (
             <div
               key={post.id + '-' + i}
               className="shrink-0 px-2 flex"
               style={{ width: cardWidthPercent + '%' }}
+              aria-hidden={isCopy || undefined}
+              inert={isCopy || undefined}
             >
               <Link
                 href={'/insights/' + post.slug}
@@ -150,7 +181,8 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
                 </div>
               </Link>
             </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
@@ -161,6 +193,7 @@ export default function InsightsCarousel({ posts }: { posts: Post[] }) {
               key={i}
               onClick={() => { setIsTransitioning(true); setIndex(i) }}
               aria-label={`Go to slide ${i + 1}`}
+              aria-current={i === index % realCount ? 'true' : undefined}
               className={
                 'h-1.5 rounded-full transition-all duration-300 ' +
                 (i === index % realCount

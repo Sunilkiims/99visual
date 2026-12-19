@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { PAGE_LAST_MODIFIED } from '@/lib/page-dates';
+import Link from 'next/link';
 import type { Metadata } from "next";
 import Header           from "@/app/components/header";
 import Footer           from "@/app/components/footer";
@@ -440,7 +441,7 @@ export default function PartnersPage() {
 
           <nav className="pt-sr-only" aria-label="Breadcrumb">
             <ol>
-              <li><a href="/">Home</a></li>
+              <li><Link href="/">Home</Link></li>
               <li><a href="/partner" aria-current="page">Partner</a></li>
             </ol>
           </nav>
@@ -596,13 +597,13 @@ export default function PartnersPage() {
         <section className="pt-cta" aria-labelledby="pt-cta-heading">
           <div className="pt-cta__orb" aria-hidden="true" />
           <div className="pt-cta__inner">
-            <span className="pt-cta__eyebrow">Let's Build Together</span>
+            <span className="pt-cta__eyebrow">Let&apos;s Build Together</span>
             <h2 className="pt-cta__h2" id="pt-cta-heading">
-              Let's build the<br /><em>future together</em>
+              Let&apos;s build the<br /><em>future together</em>
             </h2>
             <p className="pt-cta__sub">
               Join our ecosystem and grow your business through strategic,
-              long-term collaboration with a team that's invested in your success.
+              long-term collaboration with a team that&apos;s invested in your success.
             </p>
             <ConsultationCTA className="pt-cta__btn" ariaLabel="Start a partnership with 99 Visual Solutions">
               Partner With Us

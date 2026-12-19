@@ -1,0 +1,31 @@
+/* Styles for homeslider.tsx. Moved out of an inline <style> block so the
+   browser can cache them instead of downloading them with every page. */
+.slider-label {
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+}
+.slider-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.slider-description {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+.slider-cta {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+.slider-counter {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+}
