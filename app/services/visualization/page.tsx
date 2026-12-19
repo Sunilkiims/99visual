@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   title: "3D Visualization & Architectural Rendering",
 
   description:
-    "3D, architectural and construction visualization services: photorealistic renders, walkthrough animation and BIM modeling for architects, developers and contractors.",
+    "3D and architectural visualization: photorealistic renders, walkthrough animation and BIM modeling for architects, developers and contractors, from Bengaluru.",
 
   metadataBase: new URL(BASE_SAFE),
 

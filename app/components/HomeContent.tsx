@@ -2,6 +2,7 @@
 'use client';
 
 import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
+import Link             from 'next/link';
 import Header           from './header';
 import HomeScreenSlider from './homeslider';
 import WhyWeAre         from './whyweare';
@@ -14,6 +15,15 @@ import ScrollDown       from './scrolldown';
 import Chatbot          from './chatbot';
 import Whatsappbutton   from './wahtsappbutton';
 import { InViewObserver, FactStrip } from './infographics';
+
+// Links inside the intro paragraph: same text colour, with a soft orange
+// underline so they read as links without breaking the paragraph.
+const introLink: React.CSSProperties = {
+  color: 'rgba(255,255,255,0.78)',
+  textDecoration: 'underline',
+  textDecorationColor: 'rgba(249,115,22,.55)',
+  textUnderlineOffset: '3px',
+};
 
 // Facts already stated in the About copy on this page — animated, not added.
 const ABOUT_FACTS = [
@@ -105,14 +115,23 @@ export default function HomeContent({ insights }: HomeContentProps) {
           {/* Main copy — typography aligned with the Who We Are section */}
           <div style={{ position: 'relative', zIndex: 10, maxWidth: 760, margin: '0 auto', textAlign: 'center', fontFamily: 'var(--font-dm-sans), sans-serif' }}>
 
-            <p aria-label="Global IT and Digital Transformation company" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 10, fontWeight: 500, letterSpacing: '.22em', textTransform: 'uppercase', color: '#f97316', border: '1px solid rgba(249,115,22,.25)', background: 'rgba(249,115,22,.07)', padding: '5px 14px', borderRadius: 100, marginBottom: '1.4rem' }}>
-              <span aria-hidden="true" style={{ width: 5, height: 5, borderRadius: '50%', background: '#f97316', animation: 'homePulse 2s ease-in-out infinite', display: 'inline-block' }} />
-              Global IT &amp; Digital Transformation
-            </p>
-
-            <h1 style={{ fontFamily: 'var(--font-cormorant), serif', fontSize: 'clamp(2.1rem, 4.2vw, 3.1rem)', fontWeight: 700, lineHeight: 1.12, letterSpacing: '-.02em', color: '#fff', margin: '0 0 .7rem' }}>
-              We Don&apos;t Just Build Technology.{' '}
-              <em style={{ fontStyle: 'italic', color: '#f97316' }}>We Build What&apos;s Next.</em>
+            {/* One H1: the keyword line (styled as the small tag) plus the
+                slogan, so the page's main heading says what we do and where.
+                The tag keeps its look; the old aria-label is gone because it
+                replaced the visible text for screen readers. */}
+            <h1 style={{ margin: 0, fontSize: 'inherit', fontWeight: 'inherit' }}>
+              <span className="tracking-[.16em] sm:tracking-[.22em] rounded-[14px] sm:rounded-full" style={{ padding: '5px 14px', textAlign: 'center', lineHeight: 1.6, display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 10, fontWeight: 500, textTransform: 'uppercase', color: '#f97316', border: '1px solid rgba(249,115,22,.25)', background: 'rgba(249,115,22,.07)', marginBottom: '1.4rem' }}>
+                <span aria-hidden="true" style={{ width: 5, height: 5, borderRadius: '50%', background: '#f97316', animation: 'homePulse 2s ease-in-out infinite', display: 'inline-block' }} />
+                <span>
+                  Web Development &amp; IT Support
+                  {/* Phones: break here so the tag wraps as two tidy lines. */}
+                  <br className="sm:hidden" /> in Bengaluru
+                </span>
+              </span>
+              <span style={{ display: 'block', fontFamily: 'var(--font-cormorant), serif', fontSize: 'clamp(2.1rem, 4.2vw, 3.1rem)', fontWeight: 700, lineHeight: 1.12, letterSpacing: '-.02em', color: '#fff', margin: '0 0 .7rem' }}>
+                We Don&apos;t Just Build Technology.{' '}
+                <em style={{ fontStyle: 'italic', color: '#f97316' }}>We Build What&apos;s Next.</em>
+              </span>
             </h1>
 
             <h2 style={{ fontFamily: 'var(--font-dm-sans), sans-serif', fontSize: '1.02rem', fontWeight: 500, color: 'rgba(255,255,255,0.55)', margin: '0 0 1.6rem', letterSpacing: '-.01em' }}>
@@ -122,7 +141,7 @@ export default function HomeContent({ insights }: HomeContentProps) {
             <div aria-hidden="true" style={{ width: 44, height: 2, borderRadius: 2, background: 'linear-gradient(90deg, #f97316, #fbbf24)', margin: '0 auto 1.6rem' }} />
 
             <p style={{ fontSize: '.98rem', fontWeight: 400, lineHeight: 1.9, color: 'rgba(255,255,255,0.55)', maxWidth: 620, margin: '0 auto 1.1rem' }}>
-              We believe technology should not just support businesses — it should drive growth, innovation, and long-term success. <strong style={{ color: '#fff', fontWeight: 600 }}>99 Visual Solutions</strong> is a full-service IT solutions and digital transformation company specialising in 3D architectural visualisation, custom web &amp; mobile app development, CAD drafting, GIS mapping, LiDAR data processing, search engine optimisation (SEO), and IT consulting. From startups to large enterprises, we help organisations worldwide build powerful digital ecosystems that perform, scale, and deliver measurable results.
+              We believe technology should not just support businesses — it should drive growth, innovation, and long-term success. <strong style={{ color: '#fff', fontWeight: 600 }}>99 Visual Solutions</strong> is a full-service IT solutions and digital transformation company specialising in <Link href="/services/visualization" style={introLink}>3D architectural visualisation</Link>, <Link href="/services/website-development" style={introLink}>custom web &amp; mobile app development</Link>, <Link href="/services/cad-gis-photogrammetry" style={introLink}>CAD drafting, GIS mapping and LiDAR data processing</Link>, <Link href="/services/digital-marketing-seo" style={introLink}>search engine optimisation (SEO)</Link>, and <Link href="/services/it-consulting" style={introLink}>IT consulting and support</Link>. From startups to large enterprises, we help organisations worldwide build powerful digital ecosystems that perform, scale, and deliver measurable results.
             </p>
 
             <p style={{ fontSize: '.98rem', fontWeight: 400, lineHeight: 1.9, color: 'rgba(255,255,255,0.55)', maxWidth: 620, margin: '0 auto 1.8rem' }}>

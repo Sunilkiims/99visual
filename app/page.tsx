@@ -67,13 +67,15 @@ import { SITELINKS } from '@/lib/sitelinks';
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
   title: {
-    // ✅ FIX: Shortened to 62 chars — within Google's 50–65 char sweet spot
-    default:  '99 Visual Solutions | 3D Viz, Web, CAD, GIS & IT Consulting',
+    // Leads with the two services and the city people search for
+    // ("website development Bengaluru", "IT support Bengaluru"); the brand
+    // follows. 63 characters.
+    default:  'Web Development & IT Support in Bengaluru | 99 Visual Solutions',
     template: '%s | 99 Visual Solutions',
   },
   description:
     // 151 chars — fits the ~155-character snippet width without truncating.
-    'Bengaluru IT company delivering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting across India, USA, UK, UAE & Australia.',
+    'Website development, IT support and SEO from a Bengaluru team, plus 3D visualisation, CAD, GIS and LiDAR, for clients in India, USA, UK, UAE and Australia.',
 
   metadataBase: new URL(BASE),
 
@@ -98,7 +100,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     // ✅ FIX: OG title kept descriptive but concise
-    title:       '99 Visual Solutions | 3D, Web, CAD, GIS & IT Consulting India',
+    title:       'Web Development & IT Support in Bengaluru | 99 Visual Solutions',
     description: 'Partner with 99 Visual Solutions — Bengaluru IT company offering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. 5+ years · 500+ projects.',
     url:         `${BASE}/`,
     siteName:    '99 Visual Solutions',
@@ -117,7 +119,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card:        'summary_large_image',
-    title:       '99 Visual Solutions | 3D, Web, CAD, GIS & IT Consulting',
+    title:       'Web Development & IT Support in Bengaluru | 99 Visual Solutions',
     description: 'Bengaluru IT company delivering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. 5+ years · 500+ projects.',
     site:        '@99VisualSoluti1',
     creator:     '@99VisualSoluti1',

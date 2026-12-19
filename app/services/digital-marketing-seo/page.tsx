@@ -112,7 +112,7 @@ const OG_IMAGE = `${BASE_SAFE}/images/services/digital-marketing-seo-hero-banner
 export const revalidate = 3600;
 
 const META_DESCRIPTION =
-  "Digital marketing and SEO services from a Bengaluru team: technical, on-page and local SEO, Google Ads, social, content, email and conversion work, reported honestly.";
+  "Digital marketing and SEO from a Bengaluru team: technical, on-page and local SEO, Google Ads, social, content, email and conversion work, reported honestly.";
 
 export const metadata: Metadata = {
   // Starts with the exact sitelink label (lib/sitelinks.ts) so Google's

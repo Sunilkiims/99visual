@@ -69,10 +69,10 @@ const BASE_SAFE = BASE.replace(/\/$/, "");
 // METADATA
 // ─────────────────────────────────────────────────────────────────────────────
 export const metadata: Metadata = {
-  title: "Services: Web, 3D, QA, SEO & IT Consulting",
+  title: "IT & Web Services in Bengaluru",
 
   description:
-    "Web development, AI-powered QA and test automation, digital marketing & SEO, IT consulting, 3D visualization and CAD/GIS services from 99 Visual Solutions.",
+    "IT and web services from a Bengaluru team: website development, IT support and consulting, SEO, QA test automation, 3D visualization and CAD/GIS.",
 
   alternates: {
     canonical: `${BASE_SAFE}/services`,
@@ -337,12 +337,15 @@ export default function ServicesPage() {
 
           <div className="sv-hero__inner">
             <div className="sv-hero__content">
-              <div className="sv-hero__eyebrow" aria-hidden="true">
-                <span className="sv-hero__dot" />
-                What We Do
-              </div>
-              <h1 className="sv-hero__h1" id="sv-hero-heading">
-                End-to-end solutions<br />built for the <em>intelligent era</em>
+              {/* One H1: keyword line (styled as the small tag) + headline. */}
+              <h1 className="sv-hero__title" id="sv-hero-heading">
+                <span className="sv-hero__eyebrow">
+                  <span className="sv-hero__dot" aria-hidden="true" />
+                  IT &amp; Web Services in Bengaluru
+                </span>
+                <span className="sv-hero__h1">
+                  End-to-end solutions<br />built for the <em>intelligent era</em>
+                </span>
               </h1>
               <div className="sv-hero__rule" aria-hidden="true" />
               <p className="sv-hero__sub">
