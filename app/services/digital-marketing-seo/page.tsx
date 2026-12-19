@@ -114,8 +114,9 @@ const META_DESCRIPTION =
   "Digital marketing and SEO services from a Bengaluru team: technical, on-page and local SEO, Google Ads, social, content, email and conversion work, reported honestly.";
 
 export const metadata: Metadata = {
-  // Brand suffix is appended by the root layout's title template.
-  title: "Digital Marketing & SEO Company, Bangalore",
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "Digital Marketing & SEO",
   description: META_DESCRIPTION,
   metadataBase: new URL(BASE_SAFE),
   alternates: { canonical: PAGE_CANONICAL },

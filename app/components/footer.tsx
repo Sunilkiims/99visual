@@ -21,35 +21,36 @@ import {
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
+// The first entries of each column are the primary sections from
+// lib/sitelinks.ts, in that order and with the same wording, so this
+// sitewide, server-rendered navigation gives Google one consistent signal
+// for sitelinks. Secondary pages follow.
 const NAV_COMPANY = [
-  { label: 'About',       href: '/about'       },
-  { label: 'Careers',     href: '/careers'     },
-  { label: 'Partner',     href: '/partner'     },
-  { label: 'Contact',     href: '/contact'     },
+  { label: 'About Us',    href: '/about'       },
   { label: 'Insights',    href: '/insights'    },
-  // ✅ FIX — /press and /help-center existed as real pages with their own
-  // metadata but had no internal links pointing to them anywhere on the
-  // site, making them orphan pages for crawlers and users alike.
-  { label: 'Press',       href: '/press'       },
-  { label: 'Help Center', href: '/help-center' },
-  // ✅ FIX — /videos and its /videos/[slug] watch pages need a persistent,
-  // sitewide crawlable link (same orphan-page reasoning as above), since the
-  // in-context "Watch more" links only appear on the specific pages
-  // where each clip is embedded.
-  { label: 'Videos',      href: '/videos'      },
+  { label: 'Careers',     href: '/careers'     },
   // Sitewide crawlable entry point to /work and its case studies.
   { label: 'Our Work',    href: '/work'        },
+  { label: 'Contact Us',  href: '/contact'     },
+  { label: 'Partner',     href: '/partner'     },
+  // /press and /help-center are real pages that would otherwise be orphans
+  // (no other internal links point to them).
+  { label: 'Press',       href: '/press'       },
+  { label: 'Help Center', href: '/help-center' },
+  // /videos and its /videos/[slug] watch pages need a persistent sitewide
+  // link; the in-context "Watch more" links only appear where each clip is
+  // embedded.
+  { label: 'Videos',      href: '/videos'      },
 ];
 
 const NAV_SERVICES = [
-  { label: 'Web Development',         href: '/services/website-development'    },
-  { label: 'Visualization',           href: '/services/visualization'          },
-  { label: 'IT Consulting',           href: '/services/it-consulting'          },
+  { label: 'Website Development',     href: '/services/website-development'    },
   { label: 'Digital Marketing & SEO', href: '/services/digital-marketing-seo'  },
+  { label: '3D Visualization',        href: '/services/visualization'          },
+  { label: 'CAD, GIS & LiDAR',        href: '/services/cad-gis-photogrammetry' },
+  { label: 'IT Consulting',           href: '/services/it-consulting'          },
   { label: 'QA & Automation',         href: '/services/automation-testing'     },
-  { label: 'CAD & GIS',               href: '/services/cad-gis-photogrammetry' },
-  // The /services hub was only reachable through the header's JS dropdown
-  // and a few in-page CTAs — not from any sitewide server-rendered link.
+  // The /services hub needs a sitewide server-rendered link too.
   { label: 'All Services',            href: '/services'                        },
 ];
 

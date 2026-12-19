@@ -103,8 +103,9 @@ const PAGE_URL  = `${BASE_SAFE}${PAGE_PATH}`;
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  // Brand suffix is appended by the root layout's title template.
-  title: "CAD, GIS, LiDAR & Photogrammetry Services",
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "CAD, GIS & LiDAR",
 
   description:
     "CAD drafting, GIS mapping, drone photogrammetry, LiDAR point cloud processing and terrain modeling for infrastructure, engineering and construction projects.",

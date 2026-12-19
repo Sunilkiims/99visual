@@ -14,6 +14,9 @@ import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaInstagram } from 'react-icons/
 import { motion, AnimatePresence } from 'framer-motion';
 import { createPortal } from 'react-dom';
 
+// Order and labels follow lib/sitelinks.ts (the sections we want Google to
+// show as sitelinks) — the four primary services come first, worded the
+// same way as their page titles.
 const SERVICE_ITEMS = [
   {
     href:   '/services',
@@ -25,15 +28,6 @@ const SERVICE_ITEMS = [
     glow:   '#f97316',
   },
   {
-    href:   '/services/visualization',
-    label:  'Visualization',
-    sub:    '3D renders & immersive media',
-    Icon:   Boxes,
-    accent: 'from-violet-500 to-purple-400',
-    shadow: 'shadow-violet-500/30',
-    glow:   '#8b5cf6',
-  },
-  {
     href:   '/services/website-development',
     label:  'Website Development',
     sub:    'Performant, pixel-perfect builds',
@@ -41,15 +35,6 @@ const SERVICE_ITEMS = [
     accent: 'from-sky-500 to-cyan-400',
     shadow: 'shadow-sky-500/30',
     glow:   '#0ea5e9',
-  },
-  {
-    href:   '/services/it-consulting',
-    label:  'IT Consulting',
-    sub:    'Architecture & strategy',
-    Icon:   BrainCircuit,
-    accent: 'from-emerald-500 to-teal-400',
-    shadow: 'shadow-emerald-500/30',
-    glow:   '#10b981',
   },
   {
     href:   '/services/digital-marketing-seo',
@@ -61,13 +46,31 @@ const SERVICE_ITEMS = [
     glow:   '#f43f5e',
   },
   {
+    href:   '/services/visualization',
+    label:  '3D Visualization',
+    sub:    '3D renders & immersive media',
+    Icon:   Boxes,
+    accent: 'from-violet-500 to-purple-400',
+    shadow: 'shadow-violet-500/30',
+    glow:   '#8b5cf6',
+  },
+  {
     href:   '/services/cad-gis-photogrammetry',
-    label:  'CAD, GIS & Photogrammetry',
+    label:  'CAD, GIS & LiDAR',
     sub:    'Precision spatial intelligence',
     Icon:   Compass,
     accent: 'from-amber-500 to-yellow-400',
     shadow: 'shadow-amber-500/30',
     glow:   '#f59e0b',
+  },
+  {
+    href:   '/services/it-consulting',
+    label:  'IT Consulting',
+    sub:    'Architecture & strategy',
+    Icon:   BrainCircuit,
+    accent: 'from-emerald-500 to-teal-400',
+    shadow: 'shadow-emerald-500/30',
+    glow:   '#10b981',
   },
   {
     href:   '/services/automation-testing',
@@ -380,7 +383,7 @@ const Header = () => {
               aria-label="Primary navigation"
             >
               <Link href="/"      className={navLinkClass('/')}      aria-current={isActive('/')      ? 'page' : undefined}>Home</Link>
-              <Link href="/about" className={navLinkClass('/about')} aria-current={isActive('/about') ? 'page' : undefined}>About</Link>
+              <Link href="/about" className={navLinkClass('/about')} aria-current={isActive('/about') ? 'page' : undefined}>About Us</Link>
 
               <div
                 className="relative"
@@ -561,9 +564,9 @@ const Header = () => {
               </div>
 
               <Link href="/insights" className={navLinkClass('/insights')} aria-current={isActive('/insights') ? 'page' : undefined}>Insights</Link>
+              <Link href="/careers" className={navLinkClass('/careers')} aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
               <Link href="/partner" className={navLinkClass('/partner')} aria-current={isActive('/partner') ? 'page' : undefined}>Partner</Link>
-              <Link href="/careers" className={navLinkClass('/careers')} aria-current={isActive('/careers') ? 'page' : undefined}>Career</Link>
-              <Link href="/contact" className={navLinkClass('/contact')} aria-current={isActive('/contact') ? 'page' : undefined}>Contact</Link>
+              <Link href="/contact" className={navLinkClass('/contact')} aria-current={isActive('/contact') ? 'page' : undefined}>Contact Us</Link>
             </nav>
           </div>
 
@@ -648,7 +651,7 @@ const Header = () => {
                 <nav className="flex-1 overflow-y-auto px-6 py-6 space-y-1" aria-label="Mobile navigation">
                   {[
                     { href: '/',      label: 'Home',  delay: 0.08 },
-                    { href: '/about', label: 'About', delay: 0.13 },
+                    { href: '/about', label: 'About Us', delay: 0.13 },
                   ].map((item) => (
                     <motion.div
                       key={item.href}
@@ -759,9 +762,9 @@ const Header = () => {
 
                   {[
                     { href: '/insights', label: 'Insights', delay: 0.23 },
-                    { href: '/partner',  label: 'Partner',  delay: 0.28 },
-                    { href: '/careers',  label: 'Career',   delay: 0.33 },
-                    { href: '/contact',  label: 'Contact',  delay: 0.38 },
+                    { href: '/careers',  label: 'Careers',  delay: 0.28 },
+                    { href: '/partner',  label: 'Partner',  delay: 0.33 },
+                    { href: '/contact',  label: 'Contact Us', delay: 0.38 },
                   ].map((item) => (
                     <motion.div
                       key={item.href}

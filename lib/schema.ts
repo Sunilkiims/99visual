@@ -296,6 +296,32 @@ export const websiteSchema = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+// 3b. SITE NAVIGATION — the primary sections we want shown as sitelinks.
+//
+// Google does not promise to use SiteNavigationElement, and sitelinks stay
+// algorithmic, but it is valid schema.org and adds one more consistent
+// signal alongside page titles and the header/footer anchor text, all of
+// which come from lib/sitelinks.ts. Emit it on the home page only.
+// ─────────────────────────────────────────────────────────────────────────────
+export function siteNavigationSchema(
+  items: readonly { label: string; href: string }[],
+) {
+  return {
+    '@type': 'ItemList',
+    '@id': `${BASE}/#site-navigation`,
+    name: 'Main navigation',
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      '@type': 'SiteNavigationElement',
+      position: i + 1,
+      name: item.label,
+      url: `${BASE}${item.href}`,
+    })),
+  };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // 4a. DYNAMIC breadcrumb — auto-generated from URL path  ← USE THIS
 //
 // FIX: item is now { "@type": "Thing", "@id": absoluteURL } — required by

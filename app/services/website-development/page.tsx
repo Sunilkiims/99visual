@@ -94,8 +94,9 @@ const META_DESCRIPTION =
   "Website development company in Bengaluru, India. We design and build business websites, online stores and web apps in React and Next.js. Get a free quote.";
 
 export const metadata: Metadata = {
-  // Brand suffix is appended by the root layout's title template.
-  title: "Website Development Company in India",
+  // Short section label (matches lib/sitelinks.ts) so Google's sitelink for
+  // this page reads exactly that; the layout template appends the brand.
+  title: "Website Development",
   description: META_DESCRIPTION,
   metadataBase: new URL(BASE_SAFE),
   alternates: { canonical: PAGE_PATH },

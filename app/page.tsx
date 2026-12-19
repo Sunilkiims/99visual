@@ -58,7 +58,9 @@ import {
   breadcrumbFromPath,
   webPage,
   jsonLdString,
+  siteNavigationSchema,
 } from '@/lib/schema';
+import { SITELINKS } from '@/lib/sitelinks';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // METADATA
@@ -176,6 +178,8 @@ const homeGraph = buildGraph(
   // ✅ FIX: standalone BreadcrumbList node — webPage() references it by @id only
   breadcrumbFromPath('/'),
   homeWebPage,
+  // Primary sections, in the order we want Google's sitelinks shown.
+  siteNavigationSchema(SITELINKS),
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
