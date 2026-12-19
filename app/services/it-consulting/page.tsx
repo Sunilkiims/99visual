@@ -458,13 +458,19 @@ export default function ITConsulting() {
             <div className="itc-hero__content">
               {/* SEO: the H1 names the service; the tagline keeps its look as
                   a <p> with the same class (previously the H1 was the tagline). */}
-              <h1 className="itc-hero__eyebrow" id="itc-hero-heading">
-                <span className="itc-hero__dot" aria-hidden="true" />
-                IT Consulting & Support in Bangalore
+              {/* One H1 holding both the keyword line (styled as the small
+                  tag) and the headline, so the main heading carries
+                  "IT Consulting & Support in Bangalore" and still reads as
+                  the page title. Looks the same as before. */}
+              <h1 className="itc-hero__title" id="itc-hero-heading">
+                <span className="itc-hero__eyebrow">
+                  <span className="itc-hero__dot" aria-hidden="true" />
+                  IT Consulting & Support in Bangalore
+                </span>
+                <span className="itc-hero__h1">
+                  Technology strategy measured<br />in <em>uptime</em>, not slides
+                </span>
               </h1>
-              <p className="itc-hero__h1">
-                Technology strategy measured<br />in <em>uptime</em>, not slides
-              </p>
               <div className="itc-hero__rule" aria-hidden="true" />
               <p className="itc-hero__sub">
                 Cloud migration, cybersecurity, infrastructure planning and IT

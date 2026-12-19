@@ -92,13 +92,13 @@ const OG_IMAGE  = `${BASE_SAFE}/images/og/web-development-og.jpg`;
 export const revalidate = 3600;
 
 const META_DESCRIPTION =
-  "Website development company in Bengaluru, India. We design and build business websites, online stores and web apps in React and Next.js. Get a free quote.";
+  "Website development company in Bengaluru (Bangalore). We design and build business websites, online stores and web apps in React and Next.js. Get a free quote.";
 
 export const metadata: Metadata = {
   // Starts with the exact sitelink label (lib/sitelinks.ts) so Google's
   // sitelink reads that first, then keeps the ranking keywords. The layout
   // template appends the brand.
-  title: "Website Development Company in India",
+  title: "Website Development Company in Bengaluru",
   description: META_DESCRIPTION,
   metadataBase: new URL(BASE_SAFE),
   alternates: { canonical: PAGE_PATH },
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:       "Website Development Company in India | 99 Visual Solutions",
+    title:       "Website Development Company in Bengaluru | 99 Visual Solutions",
     description: "Business websites, online stores and web applications designed and built in React and Next.js by one team in Bengaluru, with hosting, SEO set-up and support included.",
     url:         PAGE_URL,
     siteName:    "99 Visual Solutions",
@@ -124,7 +124,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card:        "summary_large_image",
-    title:       "Website Development Company in India | 99 Visual Solutions",
+    title:       "Website Development Company in Bengaluru | 99 Visual Solutions",
     description: "Business websites, online stores and web apps built in React and Next.js by a design and engineering team in Bengaluru, India.",
     site:        "@99VisualSoluti1",
     creator:     "@99VisualSoluti1",
@@ -438,7 +438,7 @@ const faqItems = [
     answer: "It depends on the scope. A small business website is a matter of weeks, while an online store or a custom web application takes longer because there is more to design, build and test. After the discovery call we give you a written timeline with each stage and its review point, so you know what to expect before work starts.",
   },
   {
-    question: "How much does website development cost in India?",
+    question: "How much does website development cost in Bengaluru?",
     answer: `Cost depends mainly on scope. A business website with a handful of pages is priced very differently from a web application with logins, a database and integrations. Rather than quote a generic range that won't match your project, we scope it properly: email ${CONTACT_EMAIL} with a short description of what you need and we'll come back with an itemised estimate.`,
   },
   {
@@ -503,8 +503,8 @@ const wdevServiceNode = {
     image:       OG_IMAGE,
   }),
   areaServed: [
-    { "@type": "Country", name: "India" },
     { "@type": "City", name: "Bengaluru" },
+    { "@type": "Country", name: "India" },
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
     { "@type": "Country", name: "United Arab Emirates" },
@@ -530,7 +530,7 @@ const wdevPageNode = {
   "@type":       "WebPage",
   "@id":         `${PAGE_URL}#webpage`,
   url:           PAGE_URL,
-  name:          "Website Development Company in India | 99 Visual Solutions",
+  name:          "Website Development Company in Bengaluru | 99 Visual Solutions",
   description:   META_DESCRIPTION,
   inLanguage:    "en",
   datePublished: DATE_PUBLISHED,
@@ -621,7 +621,7 @@ export default function WebsiteDevelopment() {
                 Services · Web Development
               </div>
               <h1 className="wdev-hero__h1" id="wdev-hero-heading">
-                Website development company in <em>India</em> for business sites, online stores and web apps
+                Website development company in <em>Bengaluru</em> for business sites, online stores and web apps
               </h1>
               <div className="wdev-hero__rule" aria-hidden="true" />
               <p className="wdev-hero__sub">

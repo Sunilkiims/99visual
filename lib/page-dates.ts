@@ -23,7 +23,7 @@ export const PAGE_LAST_MODIFIED = {
   '/videos':                          '2026-04-01',
   '/press':                           '2026-04-01',
   '/help-center':                     '2026-09-12',
-  '/services/website-development':    '2026-11-21',
+  '/services/website-development':    '2026-12-19',
   '/services/digital-marketing-seo':  '2026-11-21',
   '/services/automation-testing':     '2026-11-20',
   '/services/it-consulting':          '2026-12-17',
