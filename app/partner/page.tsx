@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   title: { absolute: "Partner With 99 Visual | White-Label & Agency Collaboration" },
 
   description:
-    "Partner with 99 Visual Solutions for white-label web development, 3D visualisation, SEO and digital marketing from a Bengaluru team. 30+ global partners.",
+    "Partner with 99 Visual Solutions for white-label web development, 3D visualisation, SEO and digital marketing from a Bengaluru team, with NDA-protected delivery.",
 
   metadataBase: new URL(BASE),
 
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:       "Partner With 99 Visual | White-Label & Agency Collaboration",
-    description: "Join 99 Visual's partner ecosystem — white-label web development, 3D visualisation, SEO & digital marketing. Build strategic collaborations and scale globally. 30+ active partners.",
+    description: "Join 99 Visual's partner ecosystem — white-label web development, 3D visualisation, SEO & digital marketing. Build strategic collaborations and scale globally.",
     url:         `${BASE}/partner`,
     siteName:    "99 Visual Solutions",
     images: [
@@ -92,7 +92,7 @@ export const metadata: Metadata = {
   twitter: {
     card:        "summary_large_image",
     title:       "Partner With 99 Visual | White-Label & Agency Collaboration",
-    description: "India's trusted IT partner for white-label web development, 3D visualisation, SEO & digital marketing. 30+ global partners.",
+    description: "India's trusted IT partner for white-label web development, 3D visualisation, SEO & digital marketing from Bengaluru.",
     site:        "@99VisualSoluti1",
     creator:     "@99VisualSoluti1",
     images: [
@@ -227,7 +227,7 @@ const whyItems = [
 
 // Illustrative ticker, mirrors the mechanism on Services/About.
 const pipeline = [
-  { cmd: "global_partners",  out: "30+ active" },
+  { cmd: "founded",          out: "2020 · bengaluru" },
   { cmd: "white_label",      out: "nda protected" },
   { cmd: "response_time",    out: "< 24h" },
   { cmd: "delivery_model",   out: "agile · offshore" },
@@ -236,10 +236,10 @@ const pipeline = [
 ];
 
 const stats = [
-  { value: "30+",  label: "Global Partners" },
-  { value: "500+", label: "Projects Delivered" },
   { value: "5+",   label: "Years of Expertise" },
   { value: "6",    label: "Core Service Domains" },
+  { value: "5",    label: "Countries Served" },
+  { value: "2020", label: "Founded in Bengaluru" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -551,9 +551,9 @@ export default function PartnersPage() {
                 <dl className="p-why__stats">
                   <div className="p-why__stat"><dt className="p-why__stat-label">Years of Expertise</dt><dd className="p-why__stat-num">5+</dd></div>
                   <div className="p-why__divider" aria-hidden="true" />
-                  <div className="p-why__stat"><dt className="p-why__stat-label">Projects Delivered</dt><dd className="p-why__stat-num">500+</dd></div>
+                  <div className="p-why__stat"><dt className="p-why__stat-label">Countries Served</dt><dd className="p-why__stat-num">5</dd></div>
                   <div className="p-why__divider" aria-hidden="true" />
-                  <div className="p-why__stat"><dt className="p-why__stat-label">Global Partners</dt><dd className="p-why__stat-num">30+</dd></div>
+                  <div className="p-why__stat"><dt className="p-why__stat-label">Founded in Bengaluru</dt><dd className="p-why__stat-num">2020</dd></div>
                   <div className="p-why__divider" aria-hidden="true" />
                   <div className="p-why__stat"><dt className="p-why__stat-label">Core Service Domains</dt><dd className="p-why__stat-num">6</dd></div>
                 </dl>

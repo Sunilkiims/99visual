@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   title: "About Us",
 
   description:
-    "Meet 99 Visual Solutions, a Bengaluru IT company founded in 2020, with 500+ projects in web development, 3D visualisation, CAD, GIS, SEO and IT consulting.",
+    "Meet 99 Visual Solutions, a Bengaluru IT company founded in 2020 for web development, IT support, SEO, 3D visualisation, CAD and GIS, serving clients in five countries.",
 
   metadataBase: new URL(BASE),
 
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title:       "About 99 Visual Solutions | IT & 3D Visualization Bangalore",
-    description: "Bengaluru IT company founded in 2020 with 500+ projects. Full-service digital transformation — web, app, 3D visualisation, CAD, GIS, SEO & IT consulting.",
+    description: "Bengaluru IT company founded in 2020. Full-service digital transformation — web, app, 3D visualisation, CAD, GIS, SEO & IT consulting.",
     url:         `${BASE}/about`,
     siteName:    "99 Visual Solutions",
     images: [
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
   twitter: {
     card:        "summary_large_image",
     title:       "About 99 Visual Solutions | IT & 3D Visualization Bangalore",
-    description: "Founded 2020 · 500+ projects · 6 specialisations. Bengaluru IT company serving India, USA, UK, UAE & Australia.",
+    description: "Founded 2020 · 6 specialisations. Bengaluru IT company serving India, USA, UK, UAE & Australia.",
     site:        "@99VisualSoluti1",
     creator:     "@99VisualSoluti1",
     images: [
@@ -159,7 +159,7 @@ const aboutPageNode = {
   "@id":         `${BASE}/about#webpage`,
   url:           `${BASE}/about`,
   name:          "About 99 Visual Solutions | IT & 3D Visualization Company Bangalore",
-  description:   "Learn about 99 Visual Solutions — Bengaluru IT company founded in 2020 with 500+ projects across web development, SEO, 3D visualisation, CAD/GIS, and QA testing.",
+  description:   "Learn about 99 Visual Solutions — Bengaluru IT company founded in 2020, working across web development, SEO, 3D visualisation, CAD/GIS, and QA testing.",
   inLanguage:    "en",
   datePublished: DATE_PUBLISHED,
   dateModified:  DATE_MODIFIED,
@@ -199,7 +199,7 @@ const aboutGraph = buildGraph(
 // ─────────────────────────────────────────────────────────────────────────────
 const pipeline = [
   { cmd: "founded_2020",     out: "bengaluru, india" },
-  { cmd: "projects_shipped", out: "500+ delivered" },
+  { cmd: "services",         out: "web · it · seo · 3d · cad · qa" },
   { cmd: "specializations",  out: "6 core domains" },
   { cmd: "global_reach",     out: "india · usa · uk · uae · au" },
   { cmd: "response_time",    out: "< 24h" },
@@ -208,7 +208,7 @@ const pipeline = [
 
 const stats = [
   { value: "5+",   label: "Years Active" },
-  { value: "500+", label: "Projects Delivered" },
+  { value: "2020", label: "Founded in Bengaluru" },
   { value: "6",    label: "Specializations" },
   { value: "5",    label: "Countries Served" },
 ];

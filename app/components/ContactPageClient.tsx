@@ -104,10 +104,10 @@ const testimonials = [
 // STATS DATA — unchanged
 // ─────────────────────────────────────────────────────────────────────────────
 const STATS = [
-  { value: 150, suffix: "+",   label: "Projects delivered" },
-  { value: 8,   suffix: "yrs", label: "Industry experience" },
-  { value: 6,   suffix: "+",   label: "Countries served" },
-  { value: 1,   suffix: "day", label: "Response guarantee" },
+  { value: 5,   suffix: "+yrs", label: "In business since 2020" },
+  { value: 6,   suffix: "",     label: "Core services" },
+  { value: 5,   suffix: "",     label: "Countries served" },
+  { value: 1,   suffix: "day",  label: "Response guarantee" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

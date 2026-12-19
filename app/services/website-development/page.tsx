@@ -470,6 +470,10 @@ const faqItems = [
     answer: "Every project includes 30 days of post-launch support to fix anything real-world use turns up. After that, we offer ongoing maintenance covering updates, security patches, backups and improvements, so the site doesn't fall behind.",
   },
   {
+    question: "How do I choose a website development company in Bengaluru?",
+    answer: "Look at live sites they have built and check them on your phone, not only screenshots. Ask who will actually design and build your site, whether you will own the code, domain and hosting accounts, what happens after launch, and whether search basics such as page speed, titles and structured data are part of the build or an extra. A clear, itemised quote is a better sign than the lowest price.",
+  },
+  {
     question: "Where is your team based, and do you work with clients outside India?",
     answer: "Our team is based in Bengaluru (Bangalore), Karnataka, India. We also build and support websites and web applications for clients in the US, UK, UAE and Australia, with the same team handling the work.",
   },

@@ -229,6 +229,14 @@ const itcFaqs = [
     answer:   "Yes. We start by assessing the current system: what it does, what is fragile and which data has to be preserved. Only then do we recommend a migration plan and timeline, because older systems often have undocumented dependencies.",
   },
   {
+    question: "Do you provide on-site IT support in Bengaluru?",
+    answer:   "Yes. Alongside remote support, our team does hands-on work at your office in Bengaluru: server installation, router and network setup, CCTV and biometric attendance systems, operating system upgrades, and scheduled visits under an annual maintenance contract.",
+  },
+  {
+    question: "How do I choose an IT support company in Bengaluru?",
+    answer:   "Ask each company to put four things in writing: exactly what the support or AMC covers and what it excludes, how you raise a problem and how quickly they respond, whether they come on-site or only work remotely, and how they handle backups and security. Also ask who keeps the documentation and passwords for your systems; it should be you, so you are never locked in to one provider.",
+  },
+  {
     question: "Do you work with companies outside Bangalore?",
     answer:   "Yes. We are based in Bengaluru and work with clients across India, the USA, the UK, the UAE and Australia. Consulting, cloud and software work can be done remotely. For on-site work outside Bengaluru, ask us about your location first.",
   },
@@ -400,12 +408,12 @@ const clusters = [
 
 // Illustrative IT-ops log lines for the signature ticker band.
 const pipeline = [
-  { cmd: "patch_deploy",   out: "42 systems updated" },
-  { cmd: "vuln_scan",      out: "0 critical findings" },
+  { cmd: "patch_deploy",   out: "systems updated" },
+  { cmd: "vuln_scan",      out: "no critical findings" },
   { cmd: "cloud_sync",     out: "AWS ⇄ Azure synced" },
-  { cmd: "backup_verify",  out: "128 snapshots verified" },
-  { cmd: "uptime_check",   out: "99.98% (30d)" },
-  { cmd: "iot_heartbeat",  out: "1,204 devices online" },
+  { cmd: "backup_verify",  out: "snapshots verified" },
+  { cmd: "uptime_check",   out: "all services up" },
+  { cmd: "iot_heartbeat",  out: "devices online" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

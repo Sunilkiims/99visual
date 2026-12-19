@@ -97,7 +97,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Careers at 99 Visual Solutions | Web Developer & Design Jobs",
     description:
-      "Join 99 Visual Solutions — hiring remote web developers, UI/UX designers, 3D artists & digital marketers. 500+ projects delivered, 5+ years expertise.",
+      "Join 99 Visual Solutions — hiring remote web developers, UI/UX designers, 3D artists & digital marketers. Founded 2020, Bengaluru.",
     url: `${BASE}/careers`,
     siteName: "99 Visual Solutions",
     images: [
@@ -255,7 +255,7 @@ const faqItems = [
   {
     question: "How much experience does 99 Visual Solutions have?",
     answer:
-      "99 Visual Solutions was founded in 2020 and has over 5 years of industry experience. The company has successfully delivered more than 500 projects across web development, 3D visualisation, SEO, digital marketing, CAD/GIS, and QA testing for clients in India, the USA, UK, Australia, and the UAE. Our team brings deep domain expertise to every engagement.",
+      "99 Visual Solutions was founded in 2020 and has over 5 years of industry experience. The team works across web development, 3D visualisation, SEO, digital marketing, CAD/GIS, and QA testing for clients in India, the USA, UK, Australia, and the UAE. Our team brings deep domain expertise to every engagement.",
   },
   {
     question: "What is the salary range for jobs at 99 Visual Solutions?",
@@ -492,9 +492,9 @@ const pipeline = [
 
 const stats = [
   { value: "4",    label: "Open Roles" },
-  { value: "500+", label: "Projects Delivered" },
   { value: "5+",   label: "Years Active" },
-  { value: "50+",  label: "Team Members" },
+  { value: "6",    label: "Service Domains" },
+  { value: "5",    label: "Countries Served" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -634,9 +634,9 @@ export default function CareersPage() {
               <dl className="c-why__visual" aria-label="99 Visual Solutions — company highlights">
                 <div className="c-why__stat"><dt className="c-why__stat-label">Years of expertise</dt><dd className="c-why__stat-num">5+</dd></div>
                 <div className="c-why__divider" aria-hidden="true" />
-                <div className="c-why__stat"><dt className="c-why__stat-label">Projects delivered</dt><dd className="c-why__stat-num">500+</dd></div>
+                <div className="c-why__stat"><dt className="c-why__stat-label">Founded in Bengaluru</dt><dd className="c-why__stat-num">2020</dd></div>
                 <div className="c-why__divider" aria-hidden="true" />
-                <div className="c-why__stat"><dt className="c-why__stat-label">Team members globally</dt><dd className="c-why__stat-num">50+</dd></div>
+                <div className="c-why__stat"><dt className="c-why__stat-label">Countries served</dt><dd className="c-why__stat-num">5</dd></div>
                 <div className="c-why__divider" aria-hidden="true" />
                 <div className="c-why__stat"><dt className="c-why__stat-label">Core service domains</dt><dd className="c-why__stat-num">6</dd></div>
               </dl>

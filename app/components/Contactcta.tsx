@@ -68,13 +68,13 @@ export default function ContactCTA({
           <div className="xcta-right">
             <div className="xcta-stats xcta-anim xcta-d3">
               <div className="xcta-stat">
-                <span className="xcta-stat-num">500+</span>
-                <span className="xcta-stat-label">Clients</span>
+                <span className="xcta-stat-num">2020</span>
+                <span className="xcta-stat-label">Founded</span>
               </div>
               <div className="xcta-stat-divider" />
               <div className="xcta-stat">
-                <span className="xcta-stat-num">98%</span>
-                <span className="xcta-stat-label">Satisfied</span>
+                <span className="xcta-stat-num">6</span>
+                <span className="xcta-stat-label">Services</span>
               </div>
               <div className="xcta-stat-divider" />
               <div className="xcta-stat">

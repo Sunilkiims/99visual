@@ -25,12 +25,12 @@ const introLink: React.CSSProperties = {
   textUnderlineOffset: '3px',
 };
 
-// Facts already stated in the About copy on this page — animated, not added.
+// Facts that stay true as the business grows (no project or client counts).
 const ABOUT_FACTS = [
-  { value: '500+', label: 'Projects delivered' },
   { value: '2020', label: 'Founded in Bengaluru' },
-  { value: '5',    label: 'Countries served' },
   { value: '6',    label: 'Specialised disciplines' },
+  { value: '5',    label: 'Countries served' },
+  { value: '24h',  label: 'Reply to every enquiry' },
 ];
 
 const cormorant = Cormorant_Garamond({
@@ -145,7 +145,7 @@ export default function HomeContent({ insights }: HomeContentProps) {
             </p>
 
             <p style={{ fontSize: '.98rem', fontWeight: 400, lineHeight: 1.9, color: 'rgba(255,255,255,0.55)', maxWidth: 620, margin: '0 auto 1.8rem' }}>
-              Founded in 2020 and headquartered in Bengaluru, India, our cross-functional team of engineers, designers, and strategists brings deep domain expertise to every project — ensuring faster delivery, competitive pricing, and uncompromising quality across 500+ delivered projects.
+              Founded in 2020 and headquartered in Bengaluru, India, our cross-functional team of engineers, designers, and strategists brings deep domain expertise to every project — ensuring faster delivery, competitive pricing, and uncompromising quality on every project.
             </p>
 
             <FactStrip facts={ABOUT_FACTS} tone="dark" className="warm home-facts" label="99 Visual Solutions at a glance" />

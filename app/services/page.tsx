@@ -265,10 +265,10 @@ const services = [
 ];
 
 const stats = [
-  { value: "200+", label: "Projects Delivered" },
-  { value: "50+",  label: "Global Clients" },
   { value: "6",    label: "Core Services" },
   { value: "5+",   label: "Years of Excellence" },
+  { value: "5",    label: "Countries Served" },
+  { value: "24h",  label: "Reply to Enquiries" },
 ];
 
 const whyUs = [
@@ -286,10 +286,10 @@ const whyUs = [
 const pipeline = [
   { cmd: "web_development",  out: "shipped on time" },
   { cmd: "seo_campaign",     out: "organic traffic up" },
-  { cmd: "qa_suite",         out: "94% test coverage" },
+  { cmd: "qa_suite",         out: "regression suite passed" },
   { cmd: "cloud_migration",  out: "zero downtime" },
   { cmd: "render_export",    out: "photoreal delivery" },
-  { cmd: "lidar_scan",       out: "±2cm accuracy" },
+  { cmd: "lidar_scan",       out: "point cloud classified" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

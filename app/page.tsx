@@ -101,7 +101,7 @@ export const metadata: Metadata = {
   openGraph: {
     // ✅ FIX: OG title kept descriptive but concise
     title:       'Web Development & IT Support in Bengaluru | 99 Visual Solutions',
-    description: 'Partner with 99 Visual Solutions — Bengaluru IT company offering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. 5+ years · 500+ projects.',
+    description: 'Partner with 99 Visual Solutions — Bengaluru IT company offering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. Founded in 2020.',
     url:         `${BASE}/`,
     siteName:    '99 Visual Solutions',
     images: [
@@ -120,7 +120,7 @@ export const metadata: Metadata = {
   twitter: {
     card:        'summary_large_image',
     title:       'Web Development & IT Support in Bengaluru | 99 Visual Solutions',
-    description: 'Bengaluru IT company delivering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. 5+ years · 500+ projects.',
+    description: 'Bengaluru IT company delivering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO and IT consulting globally. Founded in 2020.',
     site:        '@99VisualSoluti1',
     creator:     '@99VisualSoluti1',
     images: [
@@ -161,7 +161,7 @@ export const metadata: Metadata = {
 const homeWebPage = webPage({
   pathname:      '/',
   name:          '99 Visual Solutions — Global IT & Digital Transformation Company',
-  description:   'Full-service IT company in Bengaluru offering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO, and IT consulting globally. 5+ years of expertise, 500+ projects delivered.',
+  description:   'Full-service IT company in Bengaluru offering 3D visualisation, web & app development, CAD, GIS, LiDAR, SEO, and IT consulting globally. Founded in 2020.',
   datePublished: '2023-01-01',
   // Real content date (shared with the sitemap) — not the build date.
   dateModified:  PAGE_LAST_MODIFIED['/'],
