@@ -52,9 +52,12 @@ test('page titles match sitelink labels', () => {
       continue;
     }
     const src = readFileSync(PAGE_FILES[href], 'utf8');
-    // Service pages: label first, then keywords. Other pages: label only.
-    const ok = new RegExp(`\\btitle: ["']${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^"']*["'],`).test(src);
-    assert.ok(ok, `${href} title should start with "${label}"`);
+    // The first `title:` inside `export const metadata` is the page title
+    // (later ones are Open Graph / Twitter). Service pages: label first,
+    // then keywords. Other pages: label only.
+    const meta = src.slice(src.indexOf('export const metadata'));
+    const title = meta.match(/title:\s*["']([^"']*)["']/)?.[1] ?? '';
+    assert.ok(title.startsWith(label), `${href} title "${title}" should start with "${label}"`);
   }
 });
 
