@@ -16,7 +16,7 @@
 export const PAGE_LAST_MODIFIED = {
   '/':                                '2026-12-19',
   '/about':                           '2026-12-19',
-  '/services':                        '2026-12-19',
+  '/services':                        '2026-12-20',
   '/partner':                         '2026-12-19',
   '/careers':                         '2026-12-19',
   '/contact':                         '2026-12-19',
