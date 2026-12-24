@@ -528,7 +528,10 @@ export default async function InsightPostPage({ params }: Props) {
                   top-24 clears the fixed header; the max height lets a long
                   table of contents scroll inside the viewport. */}
               <div className="lg:flex-1">
-              <div className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+              <div
+                className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto"
+                style={{ scrollbarWidth: 'thin', scrollbarColor: '#374151 transparent' }}
+              >
                 <TableOfContents headings={headings} accent={accent} variant="desktop" />
 
                 <div className="bg-gray-900/60 border border-gray-800 rounded-3xl p-6">
