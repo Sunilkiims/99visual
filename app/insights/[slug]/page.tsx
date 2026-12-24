@@ -510,17 +510,25 @@ export default async function InsightPostPage({ params }: Props) {
             </article>
 
             {/* Sidebar */}
-            <aside className="space-y-6 lg:pt-16">
+            <aside className="flex flex-col gap-6 lg:pt-16">
 
               {/* TOC + Categories are grouped under one sticky wrapper so
                   they scroll and pin together as a single unit — each was
                   previously `sticky top-8` on its own, which meant they'd
                   both try to pin at the same viewport offset and visually
                   overlap (translucent backgrounds compositing into a
-                  "glass"/double-exposure look) once scrolled. Related
-                  Articles stays outside this wrapper and scrolls normally,
-                  as before. */}
-              <div className="lg:sticky lg:top-8 space-y-6">
+                  "glass"/double-exposure look) once scrolled.
+
+                  The outer lg:flex-1 div takes all the spare height of the
+                  column (the aside stretches to the article's height) and is
+                  what the sticky wrapper is confined to. Without it the
+                  wrapper stayed pinned while Related Service and Related
+                  Articles scrolled up underneath it and overlapped. Those
+                  cards now sit below it, beside the end of the article.
+                  top-24 clears the fixed header; the max height lets a long
+                  table of contents scroll inside the viewport. */}
+              <div className="lg:flex-1">
+              <div className="space-y-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
                 <TableOfContents headings={headings} accent={accent} variant="desktop" />
 
                 <div className="bg-gray-900/60 border border-gray-800 rounded-3xl p-6">
@@ -546,6 +554,7 @@ export default async function InsightPostPage({ params }: Props) {
                     ))}
                   </div>
                 </div>
+              </div>
               </div>
 
               {relatedService && (
