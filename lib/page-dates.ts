@@ -27,7 +27,7 @@ export const PAGE_LAST_MODIFIED = {
   '/services/digital-marketing-seo':  '2026-11-21',
   '/services/automation-testing':     '2026-11-20',
   '/services/it-consulting':          '2026-12-19',
-  '/services/visualization':          '2026-12-17',
+  '/services/visualization':          '2026-12-29',
   '/services/cad-gis-photogrammetry': '2026-11-21',
   '/privacy-policy':                  '2026-11-07',
   '/terms':                           '2026-04-01',

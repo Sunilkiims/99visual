@@ -20,12 +20,23 @@ export default function BlueScreenBox() {
   useEffect(() => {
     if (!mounted) return;
 
-    const video = videoRef.current;
     const canvas = canvasRef.current;
-    if (!video || !canvas) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
+
+    // The clip is only a pixel source for the canvas, so it is never added to
+    // the page. As a hidden <video> in the DOM, Google could attribute it to
+    // this page and report "Video isn't on a watch page"; its watch page is
+    // /videos/product-visualization-compositing-demo.
+    const video = document.createElement('video');
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = 'auto';
+    video.src = '/videos/blue-screen.mp4';
+    videoRef.current = video;
 
     const targetR = 0;
     const targetG = 132;
@@ -76,6 +87,11 @@ export default function BlueScreenBox() {
       window.removeEventListener('click', onInteraction);
       window.removeEventListener('touchstart', onInteraction);
       window.removeEventListener('mousemove', onInteraction);
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      videoRef.current = null;
+      isPlayingRef.current = false;
     };
   }, [mounted]);
 
@@ -111,15 +127,6 @@ export default function BlueScreenBox() {
               style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 10 }}
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
-            />
-            <video
-              ref={videoRef}
-              src="/videos/blue-screen.mp4"
-              muted
-              loop
-              playsInline
-              preload="auto"
-              style={{ display: 'none' }}
             />
           </div>
 
