@@ -42,6 +42,7 @@ import Footer         from "@/app/components/footer";
 import Services       from "@/app/components/services";
 import ContactCTA     from "@/app/components/Contactcta";
 import ScrollDown     from "@/app/components/scrolldown";
+import WhatsAppButton from "@/app/components/wahtsappbutton";
 
 import {
   BASE,
@@ -816,6 +817,7 @@ export default function VisualizationPage() {
       <RelatedInsights serviceHref="/services/visualization" />
       <Footer />
       <ScrollDown />
+      <WhatsAppButton service="3D Visualization" aboveStickyBar />
     </>
   );
 }

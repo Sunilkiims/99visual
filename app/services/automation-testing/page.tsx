@@ -48,6 +48,7 @@ import {
 import Header         from "@/app/components/header";
 import Footer         from "@/app/components/footer";
 import ScrollDown     from "@/app/components/scrolldown";
+import WhatsAppButton from "@/app/components/wahtsappbutton";
 import ConsultationCTA from "@/app/components/ConsultationCTA";
 
 import {
@@ -924,6 +925,7 @@ export default function AutomationTestingPage() {
       <InViewObserver />
       <Footer />
       <ScrollDown />
+      <WhatsAppButton service="QA & Automation Testing" aboveStickyBar />
 
     </>
   );

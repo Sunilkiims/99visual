@@ -14,12 +14,12 @@
 // metadata-only or styling-only edits don't count.
 // ─────────────────────────────────────────────────────────────────────────────
 export const PAGE_LAST_MODIFIED = {
-  '/':                                '2026-12-19',
+  '/':                                '2026-12-30',
   '/about':                           '2026-12-19',
   '/services':                        '2026-12-20',
   '/partner':                         '2026-12-19',
   '/careers':                         '2026-12-19',
-  '/contact':                         '2026-12-19',
+  '/contact':                         '2026-12-30',
   '/videos':                          '2026-04-01',
   '/press':                           '2026-04-01',
   '/help-center':                     '2026-09-12',

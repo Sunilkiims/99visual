@@ -29,7 +29,7 @@ import { normaliseSchemaDates, type SchemaDateInput } from './schema-date';
 
 // ─── Site constants — edit once, reflected everywhere ────────────────────────
 export const BASE          = 'https://www.99visual.com'; // no trailing slash
-export const CONTACT_EMAIL  = 'contact@99visual.com';     // single source of truth
+export const CONTACT_EMAIL  = 'info@99visual.com';        // single source of truth
 const COMPANY_NAME          = '99 Visual Solutions';
 const PHONE                 = '+91-9205737431';
 // Matches the Google Business Profile address exactly (consistent NAP —

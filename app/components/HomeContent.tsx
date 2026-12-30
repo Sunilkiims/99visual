@@ -135,7 +135,7 @@ export default function HomeContent({ insights }: HomeContentProps) {
             </h1>
 
             <h2 style={{ fontFamily: 'var(--font-dm-sans), sans-serif', fontSize: '1.02rem', fontWeight: 500, color: 'rgba(255,255,255,0.55)', margin: '0 0 1.6rem', letterSpacing: '-.01em' }}>
-              Trusted by Startups &amp; Enterprises Across India, USA, UK, UAE &amp; Australia
+              For Startups &amp; Growing Businesses Across India, USA, UK, UAE &amp; Australia
             </h2>
 
             <div aria-hidden="true" style={{ width: 44, height: 2, borderRadius: 2, background: 'linear-gradient(90deg, #f97316, #fbbf24)', margin: '0 auto 1.6rem' }} />

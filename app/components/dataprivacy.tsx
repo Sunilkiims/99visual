@@ -271,7 +271,7 @@ export default function DataPrivacy() {
           {/* CTA */}
           <div className="dp-cta">
             <p className="dp-cta__note">Your privacy is our promise. Want more details?</p>
-            <a href="mailto:contact@99visual.com" className="dp-cta__btn">
+            <a href="mailto:info@99visual.com" className="dp-cta__btn">
               Contact Our Security Team
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />

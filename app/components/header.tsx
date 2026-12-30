@@ -76,7 +76,7 @@ const SERVICE_ITEMS = [
   {
     href:   '/services/automation-testing',
     label:  'QA & Automation Testing',
-    sub:    'Reliable, zero-defect pipelines',
+    sub:    'Reliable, well-tested releases',
     Icon:   ShieldCheck,
     accent: 'from-indigo-500 to-blue-400',
     shadow: 'shadow-indigo-500/30',
@@ -441,7 +441,9 @@ const Header = () => {
 
               <Link href="/insights" className={navLinkClass('/insights')} aria-current={isActive('/insights') ? 'page' : undefined}>Insights</Link>
               <Link href="/careers" className={navLinkClass('/careers')} aria-current={isActive('/careers') ? 'page' : undefined}>Careers</Link>
-              <Link href="/partner" className={navLinkClass('/partner')} aria-current={isActive('/partner') ? 'page' : undefined}>Partner</Link>
+              <Link href="/work" className={navLinkClass('/work')} aria-current={isActive('/work') ? 'page' : undefined}>Our Work</Link>
+              {/* From xl up only: keeps the bar on one line at tablet widths. Still in the mobile menu and footer. */}
+              <Link href="/partner" className={clsx(navLinkClass('/partner'), 'hidden xl:inline-block')} aria-current={isActive('/partner') ? 'page' : undefined}>Partner</Link>
               <Link href="/contact" className={navLinkClass('/contact')} aria-current={isActive('/contact') ? 'page' : undefined}>Contact Us</Link>
             </nav>
           </div>
@@ -639,6 +641,7 @@ const Header = () => {
                   {[
                     { href: '/insights', label: 'Insights', delay: 0.23 },
                     { href: '/careers',  label: 'Careers',  delay: 0.28 },
+                    { href: '/work',     label: 'Our Work', delay: 0.31 },
                     { href: '/partner',  label: 'Partner',  delay: 0.33 },
                     { href: '/contact',  label: 'Contact Us', delay: 0.38 },
                   ].map((item) => (

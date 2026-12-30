@@ -301,7 +301,7 @@ export default function ContactForm({ blogTitle, blogSlug }: ContactFormProps = 
                                         <FaHandshake className="text-blue-500" size={16} />
                                     </span>
                                     <p className="pt-1.5 leading-relaxed">
-                                        <strong className="text-gray-900">Trusted by clients</strong> across industries — from startups to enterprise.
+                                        <strong className="text-gray-900">One team</strong> for your website, SEO and design, from first call to launch.
                                     </p>
                                 </div>
                                 <div className="flex items-start gap-3.5">

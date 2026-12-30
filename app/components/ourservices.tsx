@@ -50,7 +50,7 @@ const SERVICES = [
       social, and content channels. Our SEO practice covers comprehensive technical
       audits, structured-data implementation, Core Web Vitals optimisation,
       authoritative link acquisition, and entity-based content strategies designed
-      to earn and sustain top-three rankings in competitive SERPs. Beyond organic
+      to earn relevant search traffic and enquiries over time. Beyond organic
       search, we orchestrate paid media campaigns on Google Ads and Meta, conversion
       rate optimisation (CRO) programmes, and analytics pipelines that surface
       actionable insights.`,

@@ -270,7 +270,7 @@ const Footer: React.FC = () => {
                   priority={false}
                 />
               </Link>
-              <p className="ft__tagline">Emmersive Experience · Intelligent Solutions</p>
+              <p className="ft__tagline">Immersive Experience · Intelligent Solutions</p>
               <p className="ft__desc">
                 Where technology meets creativity — web platforms, 3D worlds,
                 smart automation, and strategies that scale.

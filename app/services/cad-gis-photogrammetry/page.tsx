@@ -54,6 +54,7 @@ import Link from "next/link";
 import Header         from "@/app/components/header";
 import Footer         from "@/app/components/footer";
 import ScrollDown     from "@/app/components/scrolldown";
+import WhatsAppButton from "@/app/components/wahtsappbutton";
 import ConsultationCTA from "@/app/components/ConsultationCTA";
 import {
   InViewObserver,
@@ -880,6 +881,7 @@ export default function CADGISPhotogrammetry() {
       <InViewObserver />
       <Footer />
       <ScrollDown />
+      <WhatsAppButton service="CAD, GIS & LiDAR" aboveStickyBar />
 
     </>
   );

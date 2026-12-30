@@ -163,10 +163,10 @@ const PartnerMarquee = () => {
         <div className="pm-header">
           <div className="pm-eyebrow">
             <span className="pm-eyebrow__dot" />
-            Trusted By
+            Our Experience
           </div>
           <h2 className="pm-title">
-            Our <em>Happy Clients</em>
+            Companies We&apos;ve <em>Worked With</em>
           </h2>
           <div className="pm-divider" />
         </div>

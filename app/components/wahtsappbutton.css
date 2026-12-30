@@ -144,3 +144,8 @@
   .wa-btn { width: 52px; height: 52px; }
   .wa-btn__icon { width: 24px; height: 24px; }
 }
+
+/* Same breakpoint as the service pages' .*-sticky-cta bars. */
+@media (max-width: 760px) {
+  .wa-btn-wrap--raised { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+}

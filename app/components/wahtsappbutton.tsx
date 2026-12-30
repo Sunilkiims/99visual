@@ -3,7 +3,14 @@
 import { useState, useEffect } from 'react';
 import "./wahtsappbutton.css";
 
-export default function WhatsAppButton() {
+interface WhatsAppButtonProps {
+  /** Service the visitor is reading about; pre-fills the chat message. */
+  service?: string;
+  /** Lifts the button above the sticky quote bar that service pages show on phones. */
+  aboveStickyBar?: boolean;
+}
+
+export default function WhatsAppButton({ service, aboveStickyBar = false }: WhatsAppButtonProps) {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -14,13 +21,17 @@ export default function WhatsAppButton() {
   }, []);
 
   const phoneNumber = '919205737431'; // ← replace with your WhatsApp number (no + sign)
-  const message = encodeURIComponent("Hi! I'd like to know more about your services.");
+  const message = encodeURIComponent(
+    service
+      ? `Hi! I'd like to know more about your ${service} service.`
+      : "Hi! I'd like to know more about your services."
+  );
   const waLink = `https://wa.me/${phoneNumber}?text=${message}`;
 
   return (
     <>
 
-      <div className={`wa-btn-wrap${visible ? ' wa-btn-wrap--visible' : ''}`}>
+      <div className={`wa-btn-wrap${visible ? ' wa-btn-wrap--visible' : ''}${aboveStickyBar ? ' wa-btn-wrap--raised' : ''}`}>
 
         {/* Tooltip */}
         <div className={`wa-tooltip${hovered ? ' wa-tooltip--show' : ''}`}>

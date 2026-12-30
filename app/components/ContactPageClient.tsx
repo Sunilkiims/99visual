@@ -15,8 +15,7 @@
 //      orb, Space Grotesk heading). The button still anchors to #contact-form
 //      (we're already on the Contact page — no need to open the consultation
 //      modal here), matching its prior behaviour.
-//   4. Proof strip (animated stat counters), Reach + Testimonials (carousel,
-//      progress bar, avatar fallback logic) are UNCHANGED — same hooks, same
+//   4. Proof strip (animated stat counters) and Reach are UNCHANGED — same
 //      markup, same CSS. FAQ remains excluded per the existing page.tsx split.
 //   5. .ct-hero__h1 / .ct-hero__sub class names are kept so the
 //      `speakable.cssSelector` entries in contactPageNode (page.tsx) and the
@@ -33,72 +32,20 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from 'next/link';
+import Image from 'next/image';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TESTIMONIALS DATA — unchanged
+// RECENT WORK — passed in by app/contact/page.tsx from lib/case-studies.ts, so
+// this page only shows projects with a documented case study. (It replaced a
+// testimonial carousel whose quotes could not be verified.)
 // ─────────────────────────────────────────────────────────────────────────────
-const testimonials = [
-  {
-    quote:
-      "99 Visual transformed our website into a powerful business tool that actually converts. The ROI was visible within the first quarter — something we hadn't seen with any previous agency.",
-    name: "Priya S.",
-    role: "Founder & CEO",
-    company: "Stacklane Technologies",
-    initial: "P",
-    imgSlug: "priya",
-    palette: { bg: "#1a0e00", border: "#f97316", text: "#fb923c" },
-  },
-  {
-    quote:
-      "Excellent support and modern design. The team genuinely cares about the outcome, not just the deliverable. Our brand feels premium now — and our customers have noticed.",
-    name: "Ramesh K.",
-    role: "Head of Marketing",
-    company: "Axiom Retail Group",
-    initial: "R",
-    imgSlug: "ramesh",
-    palette: { bg: "#0d0e1f", border: "#6366f1", text: "#818cf8" },
-  },
-  {
-    quote:
-      "Professional, quick, and deeply creative. We handed them a half-baked brief and they turned it into an award-shortlisted campaign. Best agency decision we've made in five years.",
-    name: "Neha M.",
-    role: "Creative Director",
-    company: "Studio Verve",
-    initial: "N",
-    imgSlug: "neha",
-    palette: { bg: "#001a0e", border: "#34d399", text: "#6ee7b7" },
-  },
-  {
-    quote:
-      "The 3D architectural renders they produced were so accurate our clients thought they were photographs. The project closed two weeks early, directly because of the visualisations.",
-    name: "Arjun T.",
-    role: "Principal Architect",
-    company: "T+A Design Studio",
-    initial: "A",
-    imgSlug: "arjun",
-    palette: { bg: "#1a001a", border: "#c084fc", text: "#d8b4fe" },
-  },
-  {
-    quote:
-      "We hired them for SEO and ended up rebuilding our entire digital presence. Page-one rankings for seventeen target keywords within four months. Exceptional results, full stop.",
-    name: "Kavitha R.",
-    role: "VP Digital Strategy",
-    company: "Meridian Finance",
-    initial: "K",
-    imgSlug: "kavitha",
-    palette: { bg: "#001218", border: "#22d3ee", text: "#67e8f9" },
-  },
-  {
-    quote:
-      "From the first discovery call to the final handover, they were transparent, fast, and meticulous. The platform handles ten times our original traffic without a single incident.",
-    name: "Siddharth V.",
-    role: "CTO",
-    company: "Orbis Logistics",
-    initial: "S",
-    imgSlug: "siddharth",
-    palette: { bg: "#130a00", border: "#f59e0b", text: "#fcd34d" },
-  },
-];
+export interface RecentWorkItem {
+  slug: string;
+  label: string;
+  service: string;
+  description: string;
+  image: { src: string; alt: string };
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // STATS DATA — unchanged
@@ -107,7 +54,7 @@ const STATS = [
   { value: 5,   suffix: "+yrs", label: "In business since 2020" },
   { value: 6,   suffix: "",     label: "Core services" },
   { value: 5,   suffix: "",     label: "Countries served" },
-  { value: 1,   suffix: "day",  label: "Response guarantee" },
+  { value: 1,   suffix: " day", label: "Typical reply time" },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -118,24 +65,19 @@ const pipeline = [
   { cmd: "consultation",  out: "100% free" },
   { cmd: "global_reach",  out: "india · usa · uk · uae · au" },
   { cmd: "contact_form",  out: "instant confirmation" },
-  { cmd: "whatsapp",      out: "reply within minutes" },
+  { cmd: "whatsapp",      out: "chat with our team" },
   { cmd: "commitment",    out: "zero obligation" },
 ];
-
-// ─────────────────────────────────────────────────────────────────────────────
-// CONSTANTS — unchanged
-// ─────────────────────────────────────────────────────────────────────────────
-const INTERVAL = 4000;
-const TICK     = 50;
-const total    = testimonials.length;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // ANIMATED COUNTER HOOK — unchanged
 // ─────────────────────────────────────────────────────────────────────────────
 function useCounter(target: number, duration: number, active: boolean) {
-  const [count, setCount] = useState(0);
+  // Starts at the real value so the server HTML (crawlers, no-JS visitors)
+  // never shows "0"; the count-up only replays once the strip is in view.
+  const [count, setCount] = useState(target);
   useEffect(() => {
-    if (!active) return;
+    if (!active || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let start: number | null = null;
     const step = (ts: number) => {
       if (!start) start = ts;
@@ -164,40 +106,12 @@ function StatItem({ stat, active }: { stat: typeof STATS[0]; active: boolean }) 
 
 // ─────────────────────────────────────────────────────────────────────────────
 // CLIENT COMPONENT
-// Renders: Hero → Proof strip → Reach + Testimonials → CTA
+// Renders: Hero → Proof strip → Reach + Recent work → CTA
 // FAQ is intentionally excluded — see page.tsx for its placement below the form.
 // ─────────────────────────────────────────────────────────────────────────────
-export default function ContactPageClient() {
-  const [cur, setCur]                 = useState(0);
-  const [progress, setProgress]       = useState(0);
+export default function ContactPageClient({ work }: { work: RecentWorkItem[] }) {
   const [statsActive, setStatsActive] = useState(false);
-  const elapsedRef                    = useRef(0);
-  const dirRef                        = useRef<1 | -1>(1);
   const proofRef                      = useRef<HTMLElement>(null);
-
-  const goTo = (idx: number, dir: 1 | -1 = 1) => {
-    dirRef.current     = dir;
-    elapsedRef.current = 0;
-    setProgress(0);
-    setCur(((idx % total) + total) % total);
-  };
-  const goPrev = () => goTo(cur - 1, -1);
-  const goNext = () => goTo(cur + 1,  1);
-
-  // Auto-rotate testimonials
-  useEffect(() => {
-    const id = setInterval(() => {
-      elapsedRef.current += TICK;
-      setProgress(Math.min((elapsedRef.current / INTERVAL) * 100, 100));
-      if (elapsedRef.current >= INTERVAL) {
-        elapsedRef.current = 0;
-        setProgress(0);
-        dirRef.current = 1;
-        setCur((c) => (c + 1) % total);
-      }
-    }, TICK);
-    return () => clearInterval(id);
-  }, []);
 
   // Fire stat counters when proof strip enters viewport
   useEffect(() => {
@@ -384,171 +298,46 @@ export default function ContactPageClient() {
         .ct-reach__rule{width:1px;height:60px;background:linear-gradient(to bottom,var(--c-orange),transparent);flex-shrink:0;opacity:.5;}
         .ct-reach__layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:stretch;}
 
-        /* ══ TESTIMONIALS — unchanged ═══════════════════════════════════════ */
-        .ct-testi {
-          position:relative;overflow:hidden;display:flex;flex-direction:column;
-          background:#09090c;border:1px solid rgba(255,255,255,0.07);border-radius:20px;
-          min-height:420px;
+        /* ══ RECENT WORK ════════════════════════════════════════════════════ */
+        .ct-work {
+          display:flex;flex-direction:column;overflow:hidden;
+          background:#09090c;border:1px solid rgba(255,255,255,.07);border-radius:20px;
         }
-        .ct-testi__masthead {
-          display:flex;align-items:center;justify-content:space-between;
+        .ct-work__head {
+          display:flex;align-items:center;justify-content:space-between;gap:16px;
           padding:18px 28px;border-bottom:1px solid rgba(255,255,255,.06);
-          background:rgba(255,255,255,.02);flex-shrink:0;
+          background:rgba(255,255,255,.02);
         }
-        .ct-testi__masthead-title {
-          font-family:var(--ff-serif);font-size:11px;font-weight:700;
-          letter-spacing:.32em;text-transform:uppercase;color:var(--c-orange);
+        .ct-work__title {
+          margin:0;font-family:var(--ff-sans);font-size:1rem;font-weight:600;color:#fff;
         }
-        .ct-testi__masthead-rule {
-          flex:1;height:1px;margin:0 16px;
-          background:linear-gradient(90deg,rgba(249,115,22,.3),transparent);
+        .ct-work__all {
+          font-family:var(--ff-sans);font-size:.85rem;font-weight:500;
+          color:var(--c-orange2);text-decoration:none;white-space:nowrap;
         }
-        .ct-testi__masthead-issue {
-          font-family:var(--ff-sans);font-size:9px;font-weight:500;
-          letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.25);
+        .ct-work__all:hover { text-decoration:underline; }
+        .ct-work__list { list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column; }
+        .ct-work__item { flex:1;display:flex; }
+        .ct-work__item + .ct-work__item { border-top:1px solid rgba(255,255,255,.06); }
+        .ct-work__link {
+          flex:1;display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:center;
+          padding:20px 28px;text-decoration:none;color:inherit;transition:background .18s ease;
         }
-        .ct-testi__stage {
-          flex:1;
-          display:grid;
-          grid-template-rows:1fr;
-          grid-template-columns:1fr;
-          overflow:hidden;
-          position:relative;
-          min-height:240px;
+        .ct-work__link:hover { background:rgba(249,115,22,.06); }
+        .ct-work__link:focus-visible { outline:2px solid var(--c-orange);outline-offset:-2px; }
+        .ct-work__img {
+          width:148px;height:88px;object-fit:cover;object-position:top;border-radius:8px;
+          border:1px solid rgba(255,255,255,.08);background:#111118;
         }
-        .ct-testi__card {
-          grid-row:1;
-          grid-column:1;
-          display:grid;
-          grid-template-columns:1fr 88px;
-          padding:28px 24px 20px;
-          gap:0;
-          transition:opacity .55s cubic-bezier(.4,0,.2,1),transform .55s cubic-bezier(.4,0,.2,1);
-          will-change:opacity,transform;
-          z-index:1;
+        .ct-work__service {
+          display:block;font-family:var(--ff-sans);font-size:.75rem;color:var(--c-orange2);margin-bottom:4px;
         }
-        .ct-testi__card[aria-hidden="false"] { z-index:2; }
-        .ct-testi__quote-col {
-          display:flex;flex-direction:column;justify-content:space-between;
-          min-width:0;padding-right:20px;
+        .ct-work__name {
+          display:block;font-family:var(--ff-sans);font-size:1rem;font-weight:600;color:#fff;margin-bottom:6px;
         }
-        .ct-testi__open-mark {
-          font-family:var(--ff-serif);font-size:4.5rem;line-height:.6;
-          font-weight:700;color:var(--c-orange);opacity:.16;
-          margin-bottom:6px;user-select:none;flex-shrink:0;
-        }
-        .ct-testi__quote {
-          font-family:var(--ff-serif);
-          font-size:clamp(1rem,1.45vw,1.22rem);
-          font-weight:300;font-style:italic;
-          line-height:1.7;
-          color:rgba(255,255,255,.88);
-          margin:0;flex:1;
-        }
-        .ct-testi__stars {
-          display:flex;gap:3px;margin-top:18px;flex-shrink:0;
-        }
-        .ct-testi__star { color:#f59e0b;font-size:12px; }
-        .ct-testi__author-col {
-          display:flex;flex-direction:column;align-items:center;
-          gap:12px;width:88px;flex-shrink:0;
-          border-left:1px solid rgba(255,255,255,.07);
-          padding-left:20px;
-        }
-        .ct-testi__avatar-wrap {
-          position:relative;
-          width:56px;
-          height:56px;
-          flex-shrink:0;
-        }
-        .ct-testi__avatar-wrap::before {
-          content:'';
-          position:absolute;
-          inset:-3px;
-          border-radius:50%;
-          background:conic-gradient(var(--avatar-ring, #f97316) 0deg 270deg, transparent 270deg);
-          z-index:0;
-        }
-        .ct-testi__avatar-wrap::after {
-          content:'';
-          position:absolute;
-          inset:-1px;
-          border-radius:50%;
-          background:#09090c;
-          z-index:1;
-        }
-        .ct-testi__avatar {
-          position:relative;
-          z-index:2;
-          width:56px;
-          height:56px;
-          border-radius:50%;
-          object-fit:cover;
-          object-position:center top;
-          display:block;
-        }
-        .ct-testi__avatar-fallback {
-          position:absolute;
-          inset:0;
-          z-index:2;
-          border-radius:50%;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          font-family:var(--ff-serif);
-          font-size:1.5rem;
-          font-weight:700;
-        }
-        .ct-testi__byline-wrap {
-          display:flex;flex-direction:column;align-items:center;gap:6px;
-          flex:1;width:100%;
-        }
-        .ct-testi__name {
-          font-family:var(--ff-sans);font-size:10px;font-weight:600;
-          letter-spacing:.06em;color:rgba(255,255,255,.82);
-          writing-mode:vertical-rl;transform:rotate(180deg);
-          white-space:nowrap;line-height:1;
-        }
-        .ct-testi__role-tag {
-          font-family:var(--ff-sans);font-size:8px;font-weight:500;
-          letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.3);
-          writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;
-        }
-        .ct-testi__company {
-          font-family:var(--ff-serif);font-size:8.5px;font-weight:600;
-          letter-spacing:.12em;text-transform:uppercase;
-          writing-mode:vertical-rl;transform:rotate(180deg);
-          white-space:nowrap;margin-top:auto;
-        }
-        .ct-testi__footer {
-          display:flex;align-items:center;justify-content:space-between;
-          padding:14px 28px;border-top:1px solid rgba(255,255,255,.06);
-          background:rgba(255,255,255,.018);flex-shrink:0;
-          position:relative;overflow:hidden;
-        }
-        .ct-testi__progress-bar {
-          position:absolute;top:0;left:0;height:2px;
-          background:var(--c-orange);opacity:.5;
-          transition:width .05s linear;
-          pointer-events:none;
-        }
-        .ct-testi__pips { display:flex;gap:5px;align-items:center; }
-        .ct-testi__pip {
-          height:2px;border-radius:1px;
-          background:rgba(255,255,255,.14);
-          transition:width .4s cubic-bezier(.4,0,.2,1),background .4s;
-        }
-        .ct-testi__pip--on { background:var(--c-orange); }
-        .ct-testi__nav { display:flex;gap:8px; }
-        .ct-testi__nav-btn {
-          width:30px;height:30px;border-radius:6px;border:1px solid rgba(255,255,255,.1);
-          background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;
-          cursor:pointer;color:rgba(255,255,255,.5);transition:all .18s ease;
-          padding:0;outline:none;
-        }
-        .ct-testi__nav-btn:hover {
-          border-color:var(--c-orange);color:var(--c-orange);
-          background:rgba(249,115,22,.08);
+        .ct-work__desc {
+          font-family:var(--ff-sans);font-size:.85rem;line-height:1.55;color:rgba(255,255,255,.62);
+          display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
         }
 
         /* ══ RIGHT HALF — unchanged ═════════════════════════════════════════ */
@@ -640,50 +429,9 @@ export default function ContactPageClient() {
           .ct-proof__inner{padding:0 1.5rem;}
           .ct-proof__stats{padding:2rem 0;}
 
-          .ct-testi{min-height:auto;}
-          .ct-testi__masthead{padding:14px 18px;}
-          .ct-testi__footer{padding:12px 18px;}
-
-          .ct-testi__card {
-            grid-template-columns:1fr;
-            grid-template-rows:1fr auto;
-            padding:20px 18px 14px;
-          }
-          .ct-testi__quote-col { padding-right:0; }
-
-          .ct-testi__author-col {
-            flex-direction:row;
-            width:100%;
-            border-left:none;
-            border-top:1px solid rgba(255,255,255,.07);
-            padding-left:0;
-            padding-top:14px;
-            gap:12px;
-            align-items:center;
-          }
-          .ct-testi__byline-wrap {
-            flex-direction:row;
-            align-items:center;
-            gap:8px;
-            flex:1;
-            flex-wrap:wrap;
-          }
-          .ct-testi__name {
-            writing-mode:horizontal-tb;
-            transform:none;
-            font-size:11px;
-          }
-          .ct-testi__role-tag {
-            writing-mode:horizontal-tb;
-            transform:none;
-          }
-          .ct-testi__company {
-            writing-mode:horizontal-tb;
-            transform:none;
-            margin-top:0;
-          }
-          .ct-testi__avatar-wrap { width:46px; height:46px; }
-          .ct-testi__avatar      { width:46px; height:46px; }
+          .ct-work__head{padding:14px 18px;}
+          .ct-work__link{grid-template-columns:96px 1fr;gap:14px;padding:16px 18px;}
+          .ct-work__img{width:96px;height:72px;}
 
           .ct-reach__strip{flex-direction:column;}
           .ct-reach__strip-divider{width:auto;height:1px;}
@@ -737,8 +485,8 @@ export default function ContactPageClient() {
             <div className="ct-hero__rule" aria-hidden="true" />
             <p className="ct-hero__sub">
               Tell us about your project — we respond within 24 hours with a
-              clear plan, honest pricing, and zero fluff. Bangalore&apos;s most
-              trusted web, 3D &amp; marketing studio is one message away.
+              clear plan and honest pricing. You deal directly with the Bengaluru
+              team that designs, builds and markets your website.
             </p>
             <div className="ct-hero__actions">
               <a href="#contact-form" className="ct-hero__cta" aria-label="Get your free quote — scroll to the contact form">
@@ -785,8 +533,8 @@ export default function ContactPageClient() {
         </div>
       </section>
 
-      {/* ══ REACH + TESTIMONIALS — unchanged ════════════════════════════════ */}
-      <section className="ct-reach" aria-label="Contact information and client testimonials">
+      {/* ══ REACH + RECENT WORK ═════════════════════════════════════════════ */}
+      <section className="ct-reach" aria-label="Recent work and contact information">
         <div className="ct-reach__inner">
           <div className="ct-reach__header">
             <div>
@@ -797,115 +545,26 @@ export default function ContactPageClient() {
           </div>
 
           <div className="ct-reach__layout">
-            {/* LEFT — Testimonials */}
-            <div className="ct-testi" aria-label="Client testimonials">
-              <div className="ct-testi__masthead">
-                <span className="ct-testi__masthead-title">Client Voices</span>
-                <div className="ct-testi__masthead-rule" aria-hidden="true" />
-                <span
-                  className="ct-testi__masthead-issue"
-                  aria-label={`Testimonial ${cur + 1} of ${testimonials.length}`}
-                >
-                  {String(cur + 1).padStart(2, "0")}&thinsp;/&thinsp;{String(testimonials.length).padStart(2, "0")}
-                </span>
+            {/* LEFT — Recent work */}
+            <div className="ct-work">
+              <div className="ct-work__head">
+                <h3 className="ct-work__title">Recent work</h3>
+                <Link href="/work" className="ct-work__all">See all our work</Link>
               </div>
-
-              <div className="ct-testi__stage" aria-live="polite">
-                {testimonials.map((t, i) => {
-                  const isActive = i === cur;
-                  const offsetX  = isActive ? 0 : dirRef.current * 32;
-                  const style: React.CSSProperties = {
-                    opacity:       isActive ? 1 : 0,
-                    transform:     isActive
-                      ? "translateX(0) scale(1)"
-                      : `translateX(${offsetX}px) scale(0.97)`,
-                    pointerEvents: isActive ? "auto" : "none",
-                    zIndex:        isActive ? 2 : 1,
-                  };
-                  return (
-                    <div
-                      key={i}
-                      className="ct-testi__card"
-                      style={style}
-                      aria-hidden={!isActive}
-                    >
-                      <div className="ct-testi__quote-col">
-                        <div>
-                          <div className="ct-testi__open-mark" aria-hidden="true">&ldquo;</div>
-                          <p className="ct-testi__quote">{t.quote}</p>
-                        </div>
-                        <div className="ct-testi__stars" aria-label="5 out of 5 stars">
-                          {[...Array(5)].map((_, s) => (
-                            <span key={s} className="ct-testi__star">★</span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="ct-testi__author-col">
-                        <div
-                          className="ct-testi__avatar-wrap"
-                          style={{ "--avatar-ring": t.palette.border } as React.CSSProperties}
-                          aria-hidden="true"
-                        >
-                          <img
-                            src={`/images/clientvoice/${t.imgSlug}.png`}
-                            alt={t.name}
-                            className="ct-testi__avatar"
-                            width={56}
-                            height={56}
-                            onError={(e) => {
-                              (e.currentTarget as HTMLImageElement).style.display = "none";
-                              const fallback = (e.currentTarget as HTMLImageElement)
-                                .nextElementSibling as HTMLElement | null;
-                              if (fallback) fallback.style.display = "flex";
-                            }}
-                          />
-                          <div
-                            className="ct-testi__avatar-fallback"
-                            style={{ display: "none", background: t.palette.bg, color: t.palette.text }}
-                            aria-hidden="true"
-                          >
-                            {t.initial}
-                          </div>
-                        </div>
-
-                        <div className="ct-testi__byline-wrap">
-                          <span className="ct-testi__name">{t.name}</span>
-                          <span className="ct-testi__role-tag">{t.role}</span>
-                          <span className="ct-testi__company" style={{ color: t.palette.text }}>
-                            {t.company}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="ct-testi__footer">
-                <div className="ct-testi__progress-bar" style={{ width: `${progress}%` }} aria-hidden="true" />
-                <div className="ct-testi__pips" aria-hidden="true">
-                  {testimonials.map((_, i) => (
-                    <div
-                      key={i}
-                      className={`ct-testi__pip${i === cur ? " ct-testi__pip--on" : ""}`}
-                      style={{ width: i === cur ? 28 : 12 }}
-                    />
-                  ))}
-                </div>
-                <div className="ct-testi__nav" role="group" aria-label="Testimonial navigation">
-                  <button className="ct-testi__nav-btn" onClick={goPrev} aria-label="Previous testimonial">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <path d="M7.5 2L3.5 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </button>
-                  <button className="ct-testi__nav-btn" onClick={goNext} aria-label="Next testimonial">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-                      <path d="M4.5 2l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </button>
-                </div>
-              </div>
+              <ul className="ct-work__list">
+                {work.map((w) => (
+                  <li key={w.slug} className="ct-work__item">
+                    <Link href={`/work/${w.slug}`} className="ct-work__link">
+                      <Image src={w.image.src} alt={w.image.alt} width={148} height={88} className="ct-work__img" />
+                      <span>
+                        <span className="ct-work__service">{w.service}</span>
+                        <span className="ct-work__name">{w.label}</span>
+                        <span className="ct-work__desc">{w.description}</span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             {/* RIGHT — contact strip + commitment card */}
@@ -952,13 +611,13 @@ export default function ContactPageClient() {
                   <h3 className="ct-reach__commit-title">Our promise to you</h3>
                   <span className="ct-reach__badge">
                     <span className="ct-reach__badge-dot" />
-                    Available now
+                    Mon–Sat, IST
                   </span>
                 </div>
                 <ul className="ct-reach__commit-list" aria-label="Response commitments">
                   {([
                     ["Within 24 hours",          "All form & email enquiries"],
-                    ["Instant WhatsApp reply",   "Fastest way to reach us"],
+                    ["Chat on WhatsApp",         "Message our team directly"],
                     ["Free initial consultation","No commitment, no pressure"],
                     ["India · USA · UK · UAE · AU","Clients served globally"],
                   ] as [string, string][]).map(([strong, sub]) => (

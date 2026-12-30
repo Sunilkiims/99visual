@@ -185,3 +185,9 @@
   .sd-chevron--1 { opacity: .7; transform: translateX(-50%); }
   .sd-chevron--2 { opacity: .4; transform: translateX(-50%); }
 }
+
+/* On phones the service pages show a fixed "Get a Free Quote" bar in the same
+   spot; hide the arrow there so it never covers the button. */
+@media (max-width: 760px) {
+  body:has([class*="-sticky-cta"]) .sd-anchor { display: none; }
+}

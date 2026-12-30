@@ -25,6 +25,20 @@ import ScrollDown     from "../components/scrolldown";
 
 
 import ContactForm    from "../components/contactform";
+import WhatsAppButton from "../components/wahtsappbutton";
+import { caseStudies } from "@/lib/case-studies";
+
+// Client projects first, then our own site. Only the fields the client
+// component needs, so the full case-study data stays out of the browser bundle.
+const recentWork = ["shilpikala-ecommerce-platform", "jacky-nayak-photography-studio-website", "technical-seo-99visual"]
+  .flatMap((slug) => caseStudies.filter((c) => c.slug === slug))
+  .map((c) => ({
+    slug: c.slug,
+    label: c.navLabel,
+    service: c.service.label,
+    description: c.description,
+    image: { src: c.image.src, alt: c.image.alt },
+  }));
 
 import {
   BASE,
@@ -383,11 +397,11 @@ export default function ContactPage() {
         ContactPageClient renders:
           1. Hero
           2. Proof strip (stats)
-          3. Reach + Testimonials
+          3. Reach + Recent work
           4. CTA
         NOTE: FAQ has been REMOVED from ContactPageClient.
       */}
-      <ContactPageClient />
+      <ContactPageClient work={recentWork} />
 
       {/* ── Contact Form ─────────────────────────────────────────────────── */}
       <section
@@ -452,6 +466,7 @@ export default function ContactPage() {
 
       <Footer />
       <ScrollDown />
+      <WhatsAppButton />
       </>
   );
 }

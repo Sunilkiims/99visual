@@ -987,7 +987,7 @@ export async function POST(req: Request): Promise<NextResponse<ChatSuccessRespon
   if (!process.env.OPENAI_API_KEY) {
     console.error("[99Visual] OPENAI_API_KEY missing — cannot generate a reply.");
     return NextResponse.json(
-      { error: "Chat is temporarily unavailable. Please contact us directly at contact@99visual.com." },
+      { error: "Chat is temporarily unavailable. Please contact us directly at info@99visual.com." },
       { status: 503 }
     );
   }
@@ -1140,7 +1140,7 @@ export async function POST(req: Request): Promise<NextResponse<ChatSuccessRespon
     // logged server-side for debugging.
     console.error("[99Visual] Unhandled error in /api/chat:", err);
     return NextResponse.json(
-      { error: "Something went wrong on our end. Please try again or contact us at contact@99visual.com." },
+      { error: "Something went wrong on our end. Please try again or contact us at info@99visual.com." },
       { status: 500 }
     );
   }
